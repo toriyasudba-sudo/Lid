@@ -1230,50 +1230,101 @@ track("app_open",{tz:new Date().getTimezoneOffset(),web,src,lang:"ru",v:"v37.1_c
 </script>
   <!-- ===== TORIYA NOVA V38 PATCH · вставить ПЕРЕД </body>, после последнего </script> ===== -->
 <style>
-#fxBg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.app{position:relative;z-index:1}
-/* появление блоков */
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.screen.active>*:not(.boss-arena){animation:rise .45s ease backwards}
-.screen.active>*:nth-child(2){animation-delay:.07s}.screen.active>*:nth-child(3){animation-delay:.14s}
-.screen.active>*:nth-child(4){animation-delay:.21s}.screen.active>*:nth-child(5){animation-delay:.28s}
-.screen.active>*:nth-child(n+6){animation-delay:.34s}
-/* блик на кнопках */
-.btn{position:relative;overflow:hidden}
-.btn:not(.ghost)::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
-  transform:skewX(-20deg);animation:shim 4s ease-in-out infinite;pointer-events:none}
-@keyframes shim{0%,70%{left:-60%}100%{left:130%}}
-/* кинематографичный босс */
-.boss-arena{display:block;position:relative;padding:0;overflow:hidden}
-.boss-portrait{width:100%;height:158px;border-radius:0;border:0;border-bottom:1.5px solid var(--gold);font-size:48px}
-.boss-portrait video,.boss-portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.boss-portrait::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,transparent 40%,rgba(20,17,24,.92))}
-.boss-arena>div:nth-child(2){padding:8px 12px 10px}
-.fx{position:absolute;inset:0;pointer-events:none;z-index:3}
-.dmg{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:800 26px var(--serif);color:#FF7B54;
-  text-shadow:0 2px 12px rgba(0,0,0,.8);animation:dmgUp 1s ease forwards;white-space:nowrap}
-.dmg.crit{color:var(--gold-light);font-size:30px}
-@keyframes dmgUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
-.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-10deg) scale(2.2);opacity:0;
-  font:800 22px var(--mono);letter-spacing:.14em;color:var(--gold-light);padding:6px 14px;
-  border:3px double var(--gold-light);border-radius:8px;background:rgba(17,16,20,.55);z-index:4;pointer-events:none}
-.stamp.on{animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes stampIn{to{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
-.flash{position:fixed;inset:0;pointer-events:none;z-index:50;animation:fl .45s ease forwards}
-.flash.red{background:radial-gradient(circle,transparent 40%,rgba(217,56,90,.5))}
-.flash.gold{background:radial-gradient(circle,rgba(223,185,118,.35),transparent 70%)}
-@keyframes fl{from{opacity:1}to{opacity:0}}
-/* лут */
-.loot-card.drop{animation:drop .55s cubic-bezier(.2,1.4,.4,1) backwards}
-@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.8)}to{opacity:1;transform:none}}
-/* экран s6 */
-.seal{width:96px;height:96px;margin:6px auto 8px;display:block;filter:drop-shadow(0 0 16px rgba(223,185,118,.5))}
-.seal .ring{stroke-dasharray:290;stroke-dashoffset:290;animation:draw .9s ease .1s forwards}
-.seal .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s ease .9s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.btn::after,.screen.active>*{animation:none!important}}
+:root{
+  --void:#001F15;
+  --wine:#003120;
+  --wine-bright:#00BE70;
+  --gold:#FFB494;
+  --gold-light:#FFD0BA;
+  --ash:#C7DDD3;
+  --paper:rgba(0, 49, 32, 0.72);
+  --paper-soft:rgba(0, 190, 112, 0.10);
+  --ink:#FFFFFF;
+  --text:#B5CFC3;
+  --ok:#00BE70;
+  --ok-bg:rgba(0, 190, 112, 0.16);
+  --danger:#FF6B6B;
+  --danger-bg:rgba(255, 107, 107, 0.14);
+}
+
+/* Глубокий фон + изумрудный прожектор сверху + тонкая архитектурная сетка */
+html,body{
+  background:
+    radial-gradient(circle at 50% 8%, rgba(0, 190, 112, 0.34), transparent 54%),
+    linear-gradient(rgba(0, 190, 112, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 190, 112, 0.06) 1px, transparent 1px),
+    var(--void) !important;
+  background-size:100% 100%, 28px 28px, 28px 28px, 100% 100% !important;
+}
+
+/* Стеклянные тёмно-зелёные карточки вместо светлого пергамента */
+.paper-card, .d-row, .act-btn, .m-card, .boss-speech, .visitor-card, .admin-stat{
+  background:var(--paper) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(0, 190, 112, 0.28) !important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.d-row.selected, .m-card.selected{
+  background:rgba(0, 68, 44, 0.9) !important;
+  border-color:var(--gold) !important;
+  box-shadow:0 0 0 2px rgba(255, 180, 148, 0.28) !important;
+}
+.portal-item{
+  background:rgba(0, 190, 112, 0.09) !important;
+  color:#fff !important;
+  border:1px solid rgba(0, 190, 112, 0.18) !important;
+}
+.portal-item:active{
+  border-color:var(--gold) !important;
+  background:rgba(255, 180, 148, 0.14) !important;
+}
+
+/* Главная кнопка — чистый Blush Peach, как BOOK A CALL на референсе */
+.btn{
+  background:var(--gold) !important;
+  color:#002418 !important;
+  border:1px solid #FFD6C4 !important;
+  box-shadow:0 10px 28px -10px rgba(255, 180, 148, 0.55) !important;
+}
+.btn.ghost{
+  background:rgba(0, 49, 32, 0.6) !important;
+  color:var(--gold) !important;
+  border:1px solid rgba(255, 180, 148, 0.4) !important;
+  box-shadow:none !important;
+}
+
+/* Арена босса с контровым свечением Jungle Green */
+.boss-arena{
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 190, 112, 0.45), rgba(0, 31, 21, 0.96) 72%) !important;
+  border:1.5px solid rgba(0, 190, 112, 0.5) !important;
+}
+.boss-portrait::after{
+  background:linear-gradient(180deg, transparent 35%, #002418 100%) !important;
+}
+.hp-fill{
+  background:linear-gradient(90deg, #FFB494, #00BE70) !important;
+}
+
+/* Инпуты, табы, теги и лут */
+.inp{
+  background:rgba(0, 22, 15, 0.85) !important;
+  color:#fff !important;
+  border:1px solid rgba(0, 190, 112, 0.35) !important;
+}
+.inp::placeholder{color:rgba(199, 221, 211, 0.55)}
+.inp:focus{border-color:var(--gold) !important}
+.loot-card, .artifact-unlock{
+  background:linear-gradient(160deg, rgba(0, 62, 40, 0.9), rgba(0, 24, 16, 0.96)) !important;
+  border-color:rgba(0, 190, 112, 0.45) !important;
+}
+.t-tab.on{background:var(--gold) !important;color:#002418 !important}
+.d-code, .m-price, .win-btn b{color:var(--gold) !important}
+.m-lvl{background:var(--wine-bright) !important;color:#002418 !important}
+.c-node{background:rgba(0, 31, 21, 0.9) !important;color:#fff !important;border-color:rgba(0, 190, 112, 0.35) !important}
+.act-btn.exorcism{background:var(--ok-bg) !important;border-color:var(--ok) !important;color:#E6FFF3 !important}
+.act-btn.trap{background:var(--danger-bg) !important;border-color:var(--danger) !important;color:#FFE5E5 !important}
 </style>
 
 <script>
