@@ -1228,7 +1228,7 @@ if(!web){
 }
 track("app_open",{tz:new Date().getTimezoneOffset(),web,src,lang:"ru",v:"v37.1_chaosverse_bosses"});
 </script>
-  <!-- ===== TORIYA NOVA V38 PATCH · вставить ПЕРЕД </body>, после последнего </script> ===== -->
+  <!-- ===== TORIYA NOVA V38 + SOMA COLORS (вставить ПЕРЕД </body>) ===== -->
 <style>
 :root{
   --void:#001F15;
@@ -1247,7 +1247,11 @@ track("app_open",{tz:new Date().getTimezoneOffset(),web,src,lang:"ru",v:"v37.1_c
   --danger-bg:rgba(255, 107, 107, 0.14);
 }
 
-/* Глубокий фон + изумрудный прожектор сверху + тонкая архитектурная сетка */
+/* Фиксируем канвас на заднем плане, чтобы он не выталкивал сайт */
+#fxBg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1}
+
+/* Глубокий фон + изумрудный прожектор + сетка */
 html,body{
   background:
     radial-gradient(circle at 50% 8%, rgba(0, 190, 112, 0.34), transparent 54%),
@@ -1257,7 +1261,7 @@ html,body{
   background-size:100% 100%, 28px 28px, 28px 28px, 100% 100% !important;
 }
 
-/* Стеклянные тёмно-зелёные карточки вместо светлого пергамента */
+/* Стеклянные тёмно-зелёные карточки */
 .paper-card, .d-row, .act-btn, .m-card, .boss-speech, .visitor-card, .admin-stat{
   background:var(--paper) !important;
   color:var(--ink) !important;
@@ -1280,8 +1284,9 @@ html,body{
   background:rgba(255, 180, 148, 0.14) !important;
 }
 
-/* Главная кнопка — чистый Blush Peach, как BOOK A CALL на референсе */
+/* Кнопки Blush Peach + блик */
 .btn{
+  position:relative;overflow:hidden;
   background:var(--gold) !important;
   color:#002418 !important;
   border:1px solid #FFD6C4 !important;
@@ -1293,38 +1298,71 @@ html,body{
   border:1px solid rgba(255, 180, 148, 0.4) !important;
   box-shadow:none !important;
 }
+.btn:not(.ghost)::after{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:shim 4s ease-in-out infinite;pointer-events:none;
+}
+@keyframes shim{0%,70%{left:-60%}100%{left:130%}}
 
-/* Арена босса с контровым свечением Jungle Green */
+/* Появление блоков */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen.active>*:not(.boss-arena){animation:rise .45s ease backwards}
+.screen.active>*:nth-child(2){animation-delay:.07s}
+.screen.active>*:nth-child(3){animation-delay:.14s}
+.screen.active>*:nth-child(4){animation-delay:.21s}
+.screen.active>*:nth-child(5){animation-delay:.28s}
+.screen.active>*:nth-child(n+6){animation-delay:.34s}
+
+/* Кинематографичный босс с изумрудным свечением */
 .boss-arena{
-  background:
-    radial-gradient(circle at 50% 35%, rgba(0, 190, 112, 0.45), rgba(0, 31, 21, 0.96) 72%) !important;
+  display:block;position:relative;padding:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%, rgba(0, 190, 112, 0.45), rgba(0, 31, 21, 0.96) 72%) !important;
   border:1.5px solid rgba(0, 190, 112, 0.5) !important;
 }
+.boss-portrait{width:100%;height:158px;border-radius:0;border:0;border-bottom:1.5px solid rgba(0,190,112,.45);font-size:48px}
+.boss-portrait video,.boss-portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(.92)}
 .boss-portrait::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg, transparent 35%, #002418 100%) !important;
 }
-.hp-fill{
-  background:linear-gradient(90deg, #FFB494, #00BE70) !important;
-}
+.boss-arena>div:nth-child(2){padding:8px 12px 10px}
+.hp-fill{background:linear-gradient(90deg, #FFB494, #00BE70) !important}
 
-/* Инпуты, табы, теги и лут */
-.inp{
-  background:rgba(0, 22, 15, 0.85) !important;
-  color:#fff !important;
-  border:1px solid rgba(0, 190, 112, 0.35) !important;
-}
+/* Эффекты урона, печать, вспышка */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dmg{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:800 26px var(--serif);color:#FFB494;
+  text-shadow:0 2px 12px rgba(0,0,0,.8);animation:dmgUp 1s ease forwards;white-space:nowrap}
+.dmg.crit{color:#00BE70;font-size:30px}
+@keyframes dmgUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-10deg) scale(2.2);opacity:0;
+  font:800 22px var(--mono);letter-spacing:.14em;color:#00BE70;padding:6px 14px;
+  border:3px double #00BE70;border-radius:8px;background:rgba(0,24,16,.72);z-index:4;pointer-events:none}
+.stamp.on{animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stampIn{to{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:50;animation:fl .45s ease forwards}
+.flash.red{background:radial-gradient(circle,transparent 40%,rgba(255,107,107,.45))}
+.flash.gold{background:radial-gradient(circle,rgba(0,190,112,.32),transparent 70%)}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+
+/* Лут, инпуты, табы, экран s6 */
+.loot-card.drop{animation:drop .55s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.8)}to{opacity:1;transform:none}}
+.inp{background:rgba(0, 22, 15, 0.85) !important;color:#fff !important;border:1px solid rgba(0, 190, 112, 0.35) !important}
 .inp::placeholder{color:rgba(199, 221, 211, 0.55)}
 .inp:focus{border-color:var(--gold) !important}
-.loot-card, .artifact-unlock{
-  background:linear-gradient(160deg, rgba(0, 62, 40, 0.9), rgba(0, 24, 16, 0.96)) !important;
-  border-color:rgba(0, 190, 112, 0.45) !important;
-}
+.loot-card, .artifact-unlock{background:linear-gradient(160deg, rgba(0, 62, 40, 0.9), rgba(0, 24, 16, 0.96)) !important;border-color:rgba(0, 190, 112, 0.45) !important}
 .t-tab.on{background:var(--gold) !important;color:#002418 !important}
 .d-code, .m-price, .win-btn b{color:var(--gold) !important}
 .m-lvl{background:var(--wine-bright) !important;color:#002418 !important}
 .c-node{background:rgba(0, 31, 21, 0.9) !important;color:#fff !important;border-color:rgba(0, 190, 112, 0.35) !important}
 .act-btn.exorcism{background:var(--ok-bg) !important;border-color:var(--ok) !important;color:#E6FFF3 !important}
 .act-btn.trap{background:var(--danger-bg) !important;border-color:var(--danger) !important;color:#FFE5E5 !important}
+.seal{width:96px;height:96px;margin:6px auto 8px;display:block;filter:drop-shadow(0 0 16px rgba(0,190,112,.55))}
+.seal .ring{stroke-dasharray:290;stroke-dashoffset:290;animation:draw .9s ease .1s forwards}
+.seal .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s ease .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.btn::after,.screen.active>*{animation:none!important}}
 </style>
 
 <script>
@@ -1333,7 +1371,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=id=>document.getElementById(id);
 const LAB="https://toriyasudba-sudo.github.io/toriya-architecture-lab/";
 
-/* ---------- SVG-иконки ---------- */
+/* SVG-иконки */
 const IC={
 sword:'<path d="M14.5 3.5L20 4l-.5 5.5-9 9-3-3zM7 17l-3 3M5.5 14.5l4 4"/>',
 folder:'<path d="M3 7h6l2 2h10v10H3z"/>',
@@ -1348,33 +1386,33 @@ const ico=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="n
 const pm={lost:'folder',messenger:'chat',loop:'loop',hydra:'hydra'};
 document.querySelectorAll('.portal-item').forEach(el=>{
   const m=(el.getAttribute('onclick')||'').match(/'(\w+)'/);
-  if(m&&pm[m[1]]){const s=el.firstElementChild;s.innerHTML=ico(pm[m[1]],20);s.style.color='var(--wine)';}
+  if(m&&pm[m[1]]){const s=el.firstElementChild;s.innerHTML=ico(pm[m[1]],20);s.style.color='var(--gold)';}
 });
 $('startBtn').innerHTML=ico('sword')+' НАЧАТЬ ОХОТУ';
 document.querySelector('#s1 > .btn').innerHTML=ico('sword')+' ВЫЗВАТЬ БОССА НА БОЙ →';
 $('afterBossBtn').innerHTML=ico('trophy')+' ЗАБРАТЬ КАРТУ ИЗГНАНИЯ →';
-document.querySelectorAll('.loot-ico').forEach((el,i)=>{el.innerHTML=ico(['scroll','gem','temple'][i],24);el.style.color='var(--gold-light)'});
+document.querySelectorAll('.loot-ico').forEach((el,i)=>{el.innerHTML=ico(['scroll','gem','temple'][i],24);el.style.color='var(--gold)'});
 
-/* ---------- Канвас: пепел и искры ---------- */
+/* Канвас: изумрудный пепел и персиковые искры */
 const cv=document.createElement('canvas');cv.id='fxBg';document.body.prepend(cv);
 const cx=cv.getContext('2d');let W,H;const P=[],S=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
-const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.5,v:Math.random()*.35+.12,a:Math.random()*.5+.2,p:Math.random()*6});
+const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.5,v:Math.random()*.35+.12,a:Math.random()*.45+.15,p:Math.random()*6});
 if(!reduce)for(let i=0;i<26;i++)P.push(mk());
 function tick(){
   if(document.hidden){requestAnimationFrame(tick);return}
   cx.clearRect(0,0,W,H);
   P.forEach(p=>{p.y-=p.v;p.p+=.01;p.x+=Math.sin(p.p)*.25;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
-    cx.fillStyle=`rgba(223,185,118,${p.a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});
+    cx.fillStyle=`rgba(0,190,112,${p.a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});
   for(let i=S.length-1;i>=0;i--){const s=S[i];s.x+=s.vx;s.y+=s.vy;s.vy+=.12;s.l-=.016;
     if(s.l<=0){S.splice(i,1);continue}
-    cx.fillStyle=`rgba(223,185,118,${s.l})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}
+    cx.fillStyle=`rgba(255,180,148,${s.l})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}
   requestAnimationFrame(tick)}
 tick();
 function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*6.3,v=Math.random()*5+2;
   S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:Math.random()*2+1,l:1})}}
 
-/* ---------- Босс: видео, печатная машинка, урон ---------- */
+/* Босс: видео, печатная машинка, урон */
 const arena=$('bossArena');
 arena.insertAdjacentHTML('beforeend','<div class="fx" id="fx"></div><div class="stamp" id="stamp">EXORCISED</div>');
 function floater(t,c){const d=document.createElement('div');d.className='dmg '+(c||'');d.textContent=t;$('fx').appendChild(d);setTimeout(()=>d.remove(),1000)}
@@ -1385,12 +1423,12 @@ const _render=window.renderBossFight;
 window.renderBossFight=function(){
   _render();
   $('stamp').classList.remove('on');
-  const d=DEMONS[state.demon],pt=$('bossPortrait'),img=pt.querySelector('img');
+  const d=DEMONS[state.demon],pt=$('bossPortrait');
   if(!reduce){
     const v=document.createElement('video');
     v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
     v.preload='auto';v.poster='/img/'+d.img;v.src='/video/'+state.demon+'.mp4';
-    v.onerror=()=>v.remove();            // нет ролика — остаётся картинка
+    v.onerror=()=>v.remove();
     pt.prepend(v);v.play&&v.play().catch(()=>{});
   }
   const el=$('bossSpeechText'),full=el.textContent;clearInterval(tw);el.textContent='';
@@ -1408,21 +1446,21 @@ new MutationObserver(()=>{
   if(c.includes('boom'))flash('red');else if(c.includes('bingo'))flash('gold');
 }).observe($('ahaBox'),{attributes:true,attributeFilter:['class']});
 
-/* ---------- Экран s6 «Заявка принята» ---------- */
+/* Экран s6 «Заявка принята» */
 $('s5').insertAdjacentHTML('afterend',`
 <section class="screen" id="s6">
   <div style="text-align:center">
-    <svg class="seal" viewBox="0 0 100 100" fill="none" stroke="#DFB976" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="seal" viewBox="0 0 100 100" fill="none" stroke="#00BE70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <circle class="ring" cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="38" stroke-width="1" opacity=".5"/>
       <path class="tick" d="M30 52l13 13 27-30"/></svg>
     <div class="kicker">SIGNAL RECEIVED</div>
     <h2>Заявка принята</h2>
     <p class="sub" style="margin-top:4px">Сигнал принят. Я изучу вашу задачу и лично напишу вам в удобное окно.</p>
   </div>
-  <div class="paper-card"><div style="font:700 9.5px var(--mono);color:var(--wine)">ВАША МИССИЯ</div>
+  <div class="paper-card"><div style="font:700 9.5px var(--mono);color:var(--gold)">ВАША МИССИЯ</div>
     <p id="s6Info" style="margin-top:4px;color:var(--ink)"></p></div>
   <div class="artifact-unlock">
-    <div style="font:700 10px var(--mono);color:var(--gold-light);letter-spacing:.1em">А ПОКА — ВАШ АРТЕФАКТ</div>
+    <div style="font:700 10px var(--mono);color:var(--gold);letter-spacing:.1em">А ПОКА — ВАШ АРТЕФАКТ</div>
     <div style="font:600 16px var(--serif);color:#fff;margin:3px 0">THE ARCHITECTURE LAB</div>
     <p style="font-size:11.8px;color:var(--ash);margin-bottom:9px">Исследуйте, как превратить хаос в систему, пока я готовлюсь к разговору.</p>
     <a href="${LAB}" target="_blank" class="btn" onclick="track('lab_artifact_open',{demon:state.demon,from:'s6'})">${ico('temple')} ПЕРЕЙТИ В ARCHITECTURE LAB →</a>
@@ -1431,7 +1469,7 @@ $('s5').insertAdjacentHTML('afterend',`
 screens.push('s6');
 stepMeta.s6={title:"ЗАЯВКА ПРИНЯТА",badge:"SIGNAL",pct:100,prev:"s0"};
 
-/* ---------- go: конфетти и лут на победе ---------- */
+/* go: конфетти и лут на победе */
 const _go=window.go;
 window.go=function(id){
   _go(id);
@@ -1441,10 +1479,10 @@ window.go=function(id){
   }
 };
 
-/* ---------- Форма s5: контакт + без редиректа ---------- */
+/* Форма s5: контакт + без редиректа */
 $('fPain').insertAdjacentHTML('afterend','<input class="inp" id="fContact" placeholder="4. Ваш @username в Telegram или другой контакт">');
 try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.username)$('fContact').value='@'+u.username}catch{}
-const old=$('sendBtn'),btn=old.cloneNode(true);old.replaceWith(btn);   // снимаем старый обработчик с редиректом
+const old=$('sendBtn'),btn=old.cloneNode(true);old.replaceWith(btn);
 btn.addEventListener('click',async()=>{
   if(state.sending)return;
   const name=$('fName').value.trim(),path=$('fPath').value.trim(),pain=$('fPain').value.trim(),contact=$('fContact').value.trim();
@@ -1469,7 +1507,7 @@ btn.addEventListener('click',async()=>{
     }
   }catch(e){ok=false}
   state.sending=false;btn.disabled=false;btn.innerHTML="Отправить заявку ↗";
-  if(!ok){ // сервер не принял — не теряем лид, запасной путь в личку
+  if(!ok){
     try{navigator.clipboard.writeText(message)}catch{}
     msgEl.style.color="var(--danger)";msgEl.textContent="Не удалось отправить напрямую — открываю Telegram.";
     setTimeout(()=>openTg("https://t.me/"+TELEGRAM_USERNAME+"?text="+encodeURIComponent(message)),600);return}
