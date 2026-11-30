@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- TORIYA NOVA BUILD V39.1 — THE CHAOSVERSE (SCANNER FRAME + TYPEWRITER HERO) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#001F15">
+<meta name="description" content="TORIYA NOVA — THE CHAOSVERSE. Экзорцист хаоса. В твоём бизнесе завёлся демон. Найдём его?">
+<title>TORIYA NOVA — THE CHAOSVERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#001F15;
+  --wine:#003120;
+  --wine-bright:#00BE70;
+  --gold:#FFB494;
+  --gold-light:#FFD0BA;
+  --ash:#C7DDD3;
+  --paper:rgba(0, 49, 32, 0.72);
+  --paper-soft:rgba(0, 190, 112, 0.10);
+  --ink:#FFFFFF;
+  --text:#B5CFC3;
+  --ok:#00BE70;
+  --ok-bg:rgba(0, 190, 112, 0.16);
+  --danger:#FF6B6B;
+  --danger-bg:rgba(255, 107, 107, 0.14);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(0, 190, 112, 0.34), transparent 54%),
+    linear-gradient(rgba(0, 190, 112, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 190, 112, 0.06) 1px, transparent 1px),
+    var(--void);
+  background-size:100% 100%, 28px 28px, 28px 28px, 100% 100%;
+  color:var(--ash);font:14px/1.42 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,a{font:inherit;color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;background:none}
+
+#fxBg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.app{
+  position:relative;z-index:1;
+  max-width:480px;height:100dvh;margin:0 auto;
+  padding:0 14px calc(12px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+
+/* Шапка */
+.top{
+  height:48px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(0, 190, 112, 0.28);flex:none;
+}
+.brand{font:600 16px var(--sans);letter-spacing:.08em;color:var(--gold-light);cursor:pointer;user-select:none;line-height:1}
+.brand small{display:block;font:500 8.5px var(--mono);letter-spacing:.16em;color:var(--ash);opacity:.75;margin-top:3px}
+.top-right{display:flex;align-items:center;gap:6px}
+.lvl-pill{
+  font:500 9.5px var(--mono);color:var(--ok);
+  padding:4px 9px;border-radius:99px;border:1px solid rgba(0, 190, 112, 0.45);
+  background:rgba(0, 49, 32, 0.65);letter-spacing:.08em;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.lvl-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blinkDot 1.8s infinite}
+@keyframes blinkDot{0%,100%{opacity:1}50%{opacity:.35}}
+.admin-entry-btn{
+  display:none;padding:4px 9px;border-radius:99px;
+  border:1px solid var(--gold);background:var(--wine);
+  color:#fff;font:600 9.5px var(--mono);
+}
+.admin-entry-btn.show{display:inline-flex;align-items:center;gap:4px}
+
+/* Бар прогресса */
+.stepbar{flex:none;padding:6px 0 2px;display:none}
+.stepbar.visible{display:block}
+.stepbar-meta{display:flex;justify-content:space-between;align-items:center;font:500 9.5px var(--mono);color:var(--ash);margin-bottom:4px}
+.stepbar-back{color:var(--gold-light);font:700 11.5px var(--sans);padding:2px 0}
+.stepbar-track{height:4px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.stepbar-fill{height:100%;width:20%;background:linear-gradient(90deg,var(--wine-bright),var(--gold-light));transition:width .3s ease}
+
+/* Экраны */
+.screen{
+  display:none;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;
+  flex-direction:column;justify-content:space-between;gap:10px;
+  padding:10px 0 4px;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:flex}
+.screen.scrollable{justify-content:flex-start}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen.active:not(#s0)>*:not(.boss-arena){animation:rise .45s ease backwards}
+.screen.active:not(#s0)>*:nth-child(2){animation-delay:.07s}
+.screen.active:not(#s0)>*:nth-child(3){animation-delay:.14s}
+.screen.active:not(#s0)>*:nth-child(4){animation-delay:.21s}
+.screen.active:not(#s0)>*:nth-child(5){animation-delay:.28s}
+
+.kicker{font:500 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);margin-bottom:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);color:#FFF;line-height:1.12}
+h1{font-size:clamp(26px,7.4vw,34px);margin-bottom:8px;min-height:2.3em}
+h2{font-size:clamp(20px,5.5vw,24px);margin-bottom:3px}
+h3{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:3px}
+.sub{font-size:13.8px;color:var(--ash);line-height:1.45}
+
+/* Стеклянные тёмно-зелёные карточки */
+.paper-card, .d-row, .act-btn, .m-card, .boss-speech, .visitor-card, .admin-stat{
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid rgba(0, 190, 112, 0.28);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.paper-card{border-radius:16px;padding:13px 14px;box-shadow:0 14px 32px -14px rgba(0,0,0,.7)}
+.paper-card p{color:var(--text);font-size:12.5px;line-height:1.4}
+
+/* Кнопки Blush Peach + блик */
+.btn{
+  position:relative;overflow:hidden;
+  width:100%;min-height:50px;border-radius:14px;padding:12px 16px;
+  background:var(--gold);
+  color:#002418;border:1px solid #FFD6C4;
+  font:800 13px var(--sans);letter-spacing:.05em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 10px 28px -10px rgba(255, 180, 148, 0.55);
+  transition:transform .12s;flex:none;
+}
+.btn:not(.ghost)::after{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:shim 4s ease-in-out infinite;pointer-events:none;
+}
+@keyframes shim{0%,70%{left:-60%}100%{left:130%}}
+.btn.ghost{
+  background:rgba(0, 49, 32, 0.6);color:var(--gold);
+  border:1px solid rgba(255, 180, 148, 0.4);box-shadow:none;
+  min-height:42px;font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.04em;
+}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* ЭКРАН 0: ВЫДЕЛЕНИЕ ОБЛАСТИ + СКАНЕР + ПЕЧАТАНИЕ ТЕКСТА */
+.hq-hero{
+  margin:auto 0;
+  padding:22px 18px;
+  border-radius:20px;
+  background:linear-gradient(160deg, rgba(0, 56, 36, 0.78), rgba(0, 24, 16, 0.92));
+  border:1px solid rgba(0, 190, 112, 0.35);
+  box-shadow:0 20px 48px -20px rgba(0, 0, 0, 0.75);
+  position:relative;overflow:hidden;
+  animation:hqLock .6s cubic-bezier(.2,.9,.3,1) backwards;
+}
+@keyframes hqLock{
+  0%{opacity:0;transform:scale(1.04);border-color:rgba(255,180,148,.8);box-shadow:0 0 36px rgba(0,190,112,.45)}
+  100%{opacity:1;transform:scale(1);border-color:rgba(0,190,112,.35)}
+}
+/* Уголки выделения области */
+.hq-corner{
+  position:absolute;width:16px;height:16px;pointer-events:none;
+  border-color:var(--gold);border-style:solid;border-width:0;
+  opacity:.9;
+}
+.hq-corner.tl{top:8px;left:8px;border-top-width:2px;border-left-width:2px;border-radius:4px 0 0 0}
+.hq-corner.tr{top:8px;right:8px;border-top-width:2px;border-right-width:2px;border-radius:0 4px 0 0}
+.hq-corner.bl{bottom:8px;left:8px;border-bottom-width:2px;border-left-width:2px;border-radius:0 0 0 4px}
+.hq-corner.br{bottom:8px;right:8px;border-bottom-width:2px;border-right-width:2px;border-radius:0 0 4px 0}
+
+/* Луч сканирования по области */
+.hq-scan{
+  position:absolute;left:0;right:0;top:-20%;height:38%;pointer-events:none;
+  background:linear-gradient(180deg, transparent, rgba(0,190,112,.22), transparent);
+  animation:scanSweep 1.35s ease-out .15s forwards;
+}
+@keyframes scanSweep{
+  0%{top:-35%;opacity:0}
+  20%{opacity:1}
+  100%{top:115%;opacity:0}
+}
+
+.hq-eyebrow{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ash);opacity:.8}
+.hq-title{font:800 13px var(--mono);letter-spacing:.18em;color:var(--ok);margin:8px 0 2px;text-transform:uppercase}
+.hq-subtitle{font:600 11px var(--mono);letter-spacing:.14em;color:var(--gold);margin-bottom:14px;text-transform:uppercase}
+.hq-divider{height:1px;background:linear-gradient(90deg, rgba(0,190,112,.5), transparent);margin:14px 0}
+
+/* Мигающий курсор печатания */
+.tw-cursor{
+  display:inline-block;width:2px;height:.9em;vertical-align:-.08em;margin-left:3px;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);
+  animation:curBlink .75s step-end infinite;
+}
+@keyframes curBlink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* Плавное появление описания и кнопки после печати */
+.hq-fade{opacity:0;transform:translateY(8px);transition:opacity .5s ease, transform .5s ease}
+.hq-fade.in{opacity:1;transform:none}
+
+.portal-meta{text-align:center;font:500 11px var(--mono);color:var(--ash);opacity:.85;margin-top:8px}
+.consent-inline{
+  text-align:center;font-size:10.5px;line-height:1.35;
+  color:var(--ash);opacity:.72;margin-top:6px;
+}
+.consent-inline a{color:var(--gold-light);text-decoration:underline}
+
+/* ЭКРАН 1: Бестиарий */
+.demon-list{display:grid;gap:7px}
+.d-row{
+  text-align:left;padding:8px 10px;border-radius:14px;
+  display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px;
+  transition:.14s;opacity:.92;
+}
+.d-row.selected{
+  opacity:1;background:rgba(0, 68, 44, 0.9);
+  border-color:var(--gold);box-shadow:0 0 0 2px rgba(255, 180, 148, 0.28);
+}
+.d-thumb{
+  width:46px;height:46px;border-radius:10px;background:var(--wine);
+  overflow:hidden;border:1px solid var(--gold);display:grid;place-items:center;
+  font-size:20px;flex:none;
+}
+.d-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.d-code{font:700 8.5px var(--mono);color:var(--gold);letter-spacing:.08em}
+.d-row b{font-size:13px;color:var(--ink);display:block;line-height:1.15}
+.d-row span.d-sub{font-size:11px;color:var(--text);display:block;margin-top:2px;line-height:1.25}
+.d-chk{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(199,221,211,.45);
+  display:grid;place-items:center;font-size:11px;color:transparent;
+}
+.d-row.selected .d-chk{background:var(--ok);border-color:var(--ok);color:#002418;font-weight:800}
+
+/* ЭКРАН 2: АРЕНА БОСС-ФАЙТА */
+.boss-arena{
+  display:block;position:relative;padding:0;overflow:hidden;border-radius:16px;
+  background:radial-gradient(circle at 50% 35%, rgba(0, 190, 112, 0.45), rgba(0, 31, 21, 0.96) 72%);
+  border:1.5px solid rgba(0, 190, 112, 0.5);
+  transition:transform .15s;
+}
+.boss-portrait{
+  width:100%;height:150px;border-radius:0;border:0;
+  border-bottom:1.5px solid rgba(0,190,112,.45);
+  background:var(--void);display:grid;place-items:center;font-size:48px;
+  position:relative;overflow:hidden;transition:filter .3s, opacity .4s, transform .3s;
+}
+.boss-portrait video,.boss-portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(.92)}
+.boss-portrait::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, transparent 35%, #002418 100%);
+}
+.boss-portrait.damaged{filter:contrast(1.25) saturate(.55) hue-rotate(-15deg)}
+.boss-portrait.dead{opacity:.25;filter:grayscale(1) blur(1px);transform:scale(.95)}
+.boss-arena>div:nth-child(2){padding:8px 12px 10px}
+
+@keyframes bossLaugh{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-1.5deg)}75%{transform:translateX(4px) rotate(1.5deg)}}
+@keyframes bossHit{0%{transform:scale(1)}30%{transform:scale(.95) translateX(5px);filter:brightness(1.6)}100%{transform:scale(1)}}
+.boss-arena.laugh{animation:bossLaugh .35s ease}
+.boss-arena.hit{animation:bossHit .4s ease}
+
+.boss-top{display:flex;justify-content:space-between;align-items:center;font:700 9.5px var(--mono);color:var(--gold-light)}
+.hp-wrap{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:5px 0 4px;border:1px solid rgba(255,255,255,.15)}
+.hp-fill{height:100%;width:100%;background:linear-gradient(90deg, #FFB494, #00BE70);transition:width .35s ease}
+.hp-fill.dead{background:var(--ok)}
+
+.fx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dmg{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:800 26px var(--serif);color:#FFB494;
+  text-shadow:0 2px 12px rgba(0,0,0,.8);animation:dmgUp 1s ease forwards;white-space:nowrap}
+.dmg.crit{color:#00BE70;font-size:30px}
+@keyframes dmgUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
+.stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-10deg) scale(2.2);opacity:0;
+  font:800 22px var(--mono);letter-spacing:.14em;color:#00BE70;padding:6px 14px;
+  border:3px double #00BE70;border-radius:8px;background:rgba(0,24,16,.72);z-index:4;pointer-events:none}
+.stamp.on{animation:stampIn .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stampIn{to{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:50;animation:fl .45s ease forwards}
+.flash.red{background:radial-gradient(circle,transparent 40%,rgba(255,107,107,.45))}
+.flash.gold{background:radial-gradient(circle,rgba(0,190,112,.32),transparent 70%)}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+
+.boss-speech{
+  border-radius:14px;padding:10px 12px;border-left:4px solid var(--gold) !important;
+  font-size:12.2px;line-height:1.38;
+}
+.boss-speech small{display:block;font:700 9px var(--mono);color:var(--gold);margin-bottom:3px;letter-spacing:.06em}
+
+.act-list{display:grid;gap:7px}
+.act-btn{
+  width:100%;text-align:left;padding:10px 12px;border-radius:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:600 12px/1.28 var(--sans);transition:.15s;
+}
+.act-btn span.tag-pill{
+  font:700 9px var(--mono);padding:3px 7px;border-radius:6px;
+  background:var(--paper-soft);color:var(--gold-light);flex:none;
+}
+.act-btn.trap{background:var(--danger-bg);border-color:var(--danger);color:#FFE5E5}
+.act-btn.trap span.tag-pill{background:var(--danger);color:#fff}
+.act-btn.exorcism{background:var(--ok-bg);border-color:var(--ok);color:#E6FFF3}
+.act-btn.exorcism span.tag-pill{background:var(--ok);color:#002418}
+
+/* Раунд 2 */
+.chain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
+.c-node{
+  padding:6px 8px;border-radius:8px;font:700 10.5px var(--mono);
+  background:rgba(0, 31, 21, 0.9);color:#fff;border:1px solid rgba(0, 190, 112, 0.35);
+}
+.c-arrow{color:var(--gold);font-weight:800;font-size:12px}
+.c-node.red-target{
+  background:var(--danger-bg);border:2px solid var(--danger);color:#FFD5D5;
+  cursor:pointer;animation:pulseRed 1.3s infinite;width:100%;text-align:left;padding:9px 10px;
+}
+.c-node.destroyed{
+  background:var(--ok-bg);border:2px solid var(--ok);color:#C4FFE3;
+  text-decoration:line-through;animation:none;width:100%;text-align:left;padding:9px 10px;
+}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,.45)}50%{box-shadow:0 0 0 6px rgba(255,107,107,0)}}
+
+.aha-box{
+  padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.38;
+  background:rgba(0, 49, 32, 0.6);color:var(--ash);
+  border:1px solid rgba(0, 190, 112, 0.35);
+}
+.aha-box.boom{background:rgba(120, 24, 38, 0.55);border-color:#FF6B6B;color:#FFE8EC}
+.aha-box.bingo{background:rgba(0, 68, 44, 0.85);border:1.5px solid var(--ok);color:#E6FFF3}
+
+/* ЭКРАН 3: RPG ПОБЕДА + МИКРОДЕЙСТВИЕ */
+.victory-head{text-align:center}
+.stars{font-size:20px;letter-spacing:6px;color:var(--gold);text-shadow:0 0 14px rgba(255,180,148,.65);margin-bottom:2px}
+.victory-tag{font:700 10px var(--mono);letter-spacing:.18em;color:var(--ok);text-transform:uppercase}
+
+.loot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:2px 0}
+.loot-card{
+  background:linear-gradient(160deg, rgba(0, 62, 40, 0.9), rgba(0, 24, 16, 0.96));
+  border:1.5px solid rgba(0, 190, 112, 0.45);border-radius:12px;
+  padding:8px 6px;text-align:center;
+}
+.loot-card.drop{animation:drop .55s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(.8)}to{opacity:1;transform:none}}
+.loot-ico{font-size:22px;margin-bottom:3px;display:flex;justify-content:center}
+.loot-lbl{font:700 8px var(--mono);color:var(--gold-light);letter-spacing:.08em;text-transform:uppercase}
+.loot-val{font:700 10.5px/1.2 var(--sans);color:#fff;margin-top:3px}
+
+.action-box{
+  margin-top:8px;padding:9px 11px;border-radius:11px;
+  background:rgba(0, 190, 112, 0.12);border-left:3px solid var(--ok);
+  font-size:12px;line-height:1.38;color:#E6FFF3;
+}
+.action-box b{display:block;font:700 9.5px var(--mono);color:var(--ok);letter-spacing:.08em;margin-bottom:3px;text-transform:uppercase}
+
+.artifact-unlock{
+  background:linear-gradient(160deg, rgba(0, 62, 40, 0.9), rgba(0, 24, 16, 0.96));
+  border:1.5px solid rgba(0, 190, 112, 0.45);border-radius:15px;padding:12px 13px;
+}
+
+/* ЭКРАН 4: МИССИИ + СКРИНЫ + ПАРТНЁРКА */
+.tabs-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:11px;flex:none}
+.t-tab{padding:6px 4px;border-radius:8px;font:700 10.5px var(--sans);color:var(--ash);text-align:center}
+.t-tab.on{background:var(--gold);color:#002418}
+.t-pane{display:none;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:8px;padding:4px 0}
+.t-pane.on{display:flex}
+
+.mission-list{display:grid;gap:7px}
+.m-card{border-radius:13px;padding:10px 12px;cursor:pointer;text-align:left;transition:.14s}
+.m-card.selected{background:rgba(0, 68, 44, 0.9);border-color:var(--gold);box-shadow:0 0 0 2px rgba(255, 180, 148, 0.28)}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.m-lvl{font:700 8.5px var(--mono);padding:2px 6px;border-radius:4px;background:var(--wine-bright);color:#002418}
+.m-price{font:700 15px var(--serif);color:var(--gold)}
+.m-card b{display:block;font-size:13px;color:var(--ink);margin-top:2px}
+.m-card p{font-size:11.5px;color:var(--text);margin-top:2px;line-height:1.3}
+
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.proof-shot{background:rgba(0, 22, 15, 0.85);color:var(--ash);border-radius:11px;padding:7px;border:1px solid rgba(0, 190, 112, 0.35)}
+.proof-shot img{width:100%;max-height:125px;object-fit:cover;border-radius:7px;display:block}
+.proof-mock{background:rgba(0, 40, 26, 0.8);border-radius:7px;padding:7px;font-size:10px;line-height:1.3;color:#E5F5EE}
+
+/* ЭКРАН 5 и 6 */
+.inp{
+  width:100%;padding:9px 11px;border-radius:9px;
+  border:1px solid rgba(0, 190, 112, 0.35);
+  background:rgba(0, 22, 15, 0.85);color:#fff;font-size:12.8px;outline:none;margin-top:5px;
+}
+.inp::placeholder{color:rgba(199, 221, 211, 0.55)}
+.inp:focus{border-color:var(--gold)}
+.win-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.win-btn{
+  padding:8px 9px;border-radius:9px;border:1px solid rgba(0, 190, 112, 0.3);
+  background:rgba(0, 31, 21, 0.7);color:var(--ash);text-align:left;font-size:11px;
+}
+.win-btn.selected{border-color:var(--gold);background:rgba(255, 180, 148, 0.14)}
+.win-btn b{display:block;font-size:11.5px;color:var(--gold)}
+
+.seal{width:96px;height:96px;margin:6px auto 8px;display:block;filter:drop-shadow(0 0 16px rgba(0,190,112,.55))}
+.seal .ring{stroke-dasharray:290;stroke-dashoffset:290;animation:draw .9s ease .1s forwards}
+.seal .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s ease .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Админка */
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.admin-stat{border-radius:10px;padding:8px 4px;text-align:center}
+.admin-stat b{display:block;font:600 18px var(--serif);color:var(--gold)}
+.admin-stat span{font-size:9.5px;color:var(--text)}
+.visitor-card{border-radius:12px;padding:10px;margin-bottom:8px;font-size:12px}
+
+@media (prefers-reduced-motion:reduce){
+  .btn::after,.screen.active>*,.hq-hero,.hq-scan,.tw-cursor{animation:none!important}
+  .hq-fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="fxBg"></canvas>
+
+<div class="app">
+
+  <!-- ШАПКА -->
+  <header class="top">
+    <div class="brand" id="brandLogo">TORIYA NOVA<small>EXORCIST OF CHAOS</small></div>
+    <div class="top-right">
+      <span class="lvl-pill" id="topLvlBadge"><span class="lvl-dot"></span>SYSTEM ONLINE</span>
+      <button type="button" id="adminEntryBtn" class="admin-entry-btn">📊 CRM</button>
+    </div>
+  </header>
+
+  <!-- ПРОГРЕСС-БАР -->
+  <div class="stepbar" id="stepBar">
+    <div class="stepbar-meta">
+      <button type="button" class="stepbar-back" id="prevStepBtn">← Назад</button>
+      <span id="stepTitle">ОХОТА · ШАГ 1</span>
+    </div>
+    <div class="stepbar-track"><div class="stepbar-fill" id="stepFill"></div></div>
+  </div>
+
+  <!-- ==================== ЭКРАН 0: ШТАБ ЭКЗОРЦИСТА ХАОСА ==================== -->
+  <section class="screen active" id="s0">
+    <div class="hq-hero">
+      <span class="hq-corner tl"></span><span class="hq-corner tr"></span>
+      <span class="hq-corner bl"></span><span class="hq-corner br"></span>
+      <div class="hq-scan"></div>
+
+      <div class="hq-eyebrow">TORIYA NOVA представляет</div>
+      <div class="hq-title">THE CHAOSVERSE</div>
+      <div class="hq-subtitle">ЭКЗОРЦИСТ ХАОСА</div>
+      <h1 id="heroTypeTarget">В твоём бизнесе завёлся демон.<br>Найдём его?</h1>
+      <div class="hq-divider hq-fade" id="hqFade1"></div>
+      <p class="sub hq-fade" id="hqFade2">Он может прятаться в бесконечных переписках, потерянных заявках, ручной рутине или запутанных процессах.</p>
+      <p class="sub hq-fade" id="hqFade3" style="margin-top:8px;color:#fff;font-weight:500">Пройди короткую диагностику, найди своё слабое звено и получи карту первого шага к порядку.</p>
+    </div>
+
+    <div class="hq-fade" id="hqFadeBtn">
+      <button class="btn" id="startBtn">НАЧАТЬ ОХОТУ →</button>
+      <div class="portal-meta">60 секунд · 5 демонов · 1 слабое звено</div>
+    </div>
+  </section>
+
+  <!-- ==================== ЭКРАН 1: ВЫБОР БОССА (5 ДЕМОНОВ) ==================== -->
+  <section class="screen" id="s1">
+    <div>
+      <div class="kicker">Бестиарий Хаоса · Выберите босса</div>
+      <h2>Кого изгоняем первым?</h2>
+      <p class="sub">Демон обнаружен. Притворяется вашим бизнес-процессом:</p>
+    </div>
+
+    <div class="demon-list" id="demonGrid">
+      <button type="button" class="d-row selected" data-demon="messenger">
+        <div class="d-thumb"><img src="/img/messenger.jpg.png" alt="THE MESSENGER" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/messenger.jpg.png'}else{this.parentNode.textContent='💬'}"></div>
+        <div>
+          <span class="d-code">BOSS 01 · THE MESSENGER</span>
+          <b>Демон бесконечной переписки</b>
+          <span class="d-sub">38 типовых вопросов в день — и ты снова работаешь бесплатной справочной.</span>
+        </div>
+        <div class="d-chk">✓</div>
+      </button>
+
+      <button type="button" class="d-row" data-demon="lost">
+        <div class="d-thumb"><img src="/img/lost.jpg.png" alt="THE LOST" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/lost.jpg.png'}else{this.parentNode.textContent='📂'}"></div>
+        <div>
+          <span class="d-code">BOSS 02 · THE LOST</span>
+          <b>Демон потерянных заявок</b>
+          <span class="d-sub">Скачивают PDF, пишут «очень интересно» — и исчезают в папке «Когда-нибудь».</span>
+        </div>
+        <div class="d-chk">✓</div>
+      </button>
+
+      <button type="button" class="d-row" data-demon="loop">
+        <div class="d-thumb"><img src="/img/loop.jpg.png" alt="THE LOOP" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/loop.jpg.png'}else{this.parentNode.textContent='🔄'}"></div>
+        <div>
+          <span class="d-code">BOSS 03 · THE LOOP</span>
+          <b>Демон бесконечной рутины</b>
+          <span class="d-sub">Проверить оплату, отправить ссылку, выдать доступ — и повторить завтра.</span>
+        </div>
+        <div class="d-chk">✓</div>
+      </button>
+
+      <button type="button" class="d-row" data-demon="hydra">
+        <div class="d-thumb"><img src="/img/hydra.jpg.png" alt="THE HYDRA" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/hydra.jpg.png'}else{this.parentNode.textContent='🐙'}"></div>
+        <div>
+          <span class="d-code">BOSS 04 · THE HYDRA</span>
+          <b>Гидра разрозненных сервисов</b>
+          <span class="d-sub">Заявки в одном месте, оплаты в другом, а данные переносишь руками.</span>
+        </div>
+        <div class="d-chk">✓</div>
+      </button>
+
+      <button type="button" class="d-row" data-demon="mirror">
+        <div class="d-thumb"><img src="/img/mirror.jpg.png" alt="THE MIRROR" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/mirror.jpg.png'}else{this.parentNode.textContent='🪞'}"></div>
+        <div>
+          <span class="d-code">BOSS 05 · THE MIRROR</span>
+          <b>Демон непонятного предложения</b>
+          <span class="d-sub">46 продуктов и 18 тарифов — клиенту проще уйти, чем разобраться.</span>
+        </div>
+        <div class="d-chk">✓</div>
+      </button>
+    </div>
+
+    <button class="btn" id="fightBossBtn" onclick="go('s2')">ВЫЗВАТЬ БОССА НА БОЙ →</button>
+  </section>
+
+  <!-- ==================== ЭКРАН 2: БОСС-ФАЙТ (2 ХОДА) ==================== -->
+  <section class="screen" id="s2">
+    <div class="boss-arena" id="bossArena">
+      <div class="boss-portrait" id="bossPortrait">👹</div>
+      <div>
+        <div class="boss-top">
+          <span id="bossCode">BOSS 01 · THE MESSENGER</span>
+          <span id="bossHpText">HP: 100%</span>
+        </div>
+        <div class="hp-wrap"><div class="hp-fill" id="bossHpFill"></div></div>
+        <div style="font-size:11px;color:var(--ash)" id="bossRoleText">Демон бесконечной переписки</div>
+      </div>
+      <div class="fx" id="fx"></div>
+      <div class="stamp" id="stamp">EXORCISED</div>
+    </div>
+
+    <div class="boss-speech" id="bossSpeechBox">
+      <small id="bossSpeechTag">👹 РЕПЛИКА БОССА:</small>
+      <span id="bossSpeechText"></span>
+    </div>
+
+    <!-- РАУНД 1 -->
+    <div id="round1Box" style="display:flex;flex-direction:column;gap:7px">
+      <div style="font:700 11px var(--mono);color:var(--gold-light)" id="round1Q">РАУНД 1 · ВЫБОР ДЕЙСТВИЯ:</div>
+      <div class="act-list" id="simOptions"></div>
+    </div>
+
+    <!-- РАУНД 2 -->
+    <div id="round2Box" style="display:none;flex-direction:column;gap:7px">
+      <div class="paper-card">
+        <div style="font:700 9.5px var(--mono);color:var(--gold)">⚡ РАУНД 2 · УНИЧТОЖЬ КРАСНОЕ ЗВЕНО</div>
+        <p style="margin-top:2px" id="round2Hint">Нажми на красное звено в цепочке, чтобы добить демона:</p>
+        <div class="chain-flow" id="chainFlow"></div>
+      </div>
+    </div>
+
+    <div class="aha-box" id="ahaBox">
+      👆 <b>Ход 1:</b> выбери действие — посмотрим, кто кого.
+    </div>
+
+    <button class="btn" id="afterBossBtn" disabled onclick="go('s3')">ЗАБРАТЬ КАРТУ ИЗГНАНИЯ →</button>
+  </section>
+
+  <!-- ==================== ЭКРАН 3: ПОБЕДА + ПЕРВОЕ ДЕЙСТВИЕ + ПЕРЕХОД ==================== -->
+  <section class="screen scrollable" id="s3">
+    <div class="victory-head">
+      <div class="stars">★ ★ ★</div>
+      <div class="victory-tag">⚔️ DEMON EXORCISED</div>
+      <h2 id="vicTitle" style="margin-top:2px">Ты изгнала демона. Но это только начало.</h2>
+      <p class="sub" style="margin-top:4px;font-size:12.5px">Поздравляю! Ты обнаружила одно из слабых звеньев своего бизнеса. Но увидеть проблему и построить работающую систему — две разные задачи.</p>
+    </div>
+
+    <div class="loot-grid">
+      <div class="loot-card">
+        <div class="loot-ico">📜</div>
+        <div class="loot-lbl">Уязвимость</div>
+        <div class="loot-val" id="lootWeak">—</div>
+      </div>
+      <div class="loot-card">
+        <div class="loot-ico">💎</div>
+        <div class="loot-lbl">Артефакт</div>
+        <div class="loot-val" id="lootArt">—</div>
+      </div>
+      <div class="loot-card">
+        <div class="loot-ico">🏛</div>
+        <div class="loot-lbl">Бонус 0 ₽</div>
+        <div class="loot-val">ARCHITECTURE LAB</div>
+      </div>
+    </div>
+
+    <div class="paper-card">
+      <div style="font:700 9.5px var(--mono);color:var(--gold)" id="vicCardHead">КАРТА ИЗГНАНИЯ</div>
+      <p style="margin-top:4px;color:var(--ink)" id="vicSummary"></p>
+      <div class="action-box">
+        <b>⚡ ПЕРВОЕ САМОСТОЯТЕЛЬНОЕ ДЕЙСТВИЕ</b>
+        <span id="vicFirstAction"></span>
+      </div>
+      <p style="margin-top:7px;font-size:12px;color:var(--ash)" id="vicNextStep"></p>
+    </div>
+
+    <div class="artifact-unlock">
+      <div style="font:700 10px var(--mono);color:var(--gold-light);letter-spacing:.1em">🎁 ТВОЙ АРТЕФАКТ РАЗБЛОКИРОВАН</div>
+      <div style="font:600 16px var(--serif);color:#fff;margin:3px 0">THE ARCHITECTURE LAB</div>
+      <p style="font-size:11.8px;color:var(--ash);margin-bottom:9px">Пространство, где можно продолжить исследовать свой бизнес и превращать хаотичные процессы в понятные цифровые решения.</p>
+      <a href="https://toriyasudba-sudo.github.io/toriya-architecture-lab/" target="_blank" class="btn" onclick="track('lab_artifact_open',{demon:state.demon})">ЗАБРАТЬ АРТЕФАКТ →</a>
+    </div>
+
+    <div class="paper-card" style="border-color:rgba(255, 180, 148, 0.45)">
+      <div style="font:700 9.5px var(--mono);color:var(--gold)">СЛЕДУЮЩИЙ УРОВЕНЬ · С ТОРИЕЙ</div>
+      <p style="margin-top:4px;color:var(--ink)">А если ты хочешь не просто найти демона, а разобраться, как именно перестроить процесс в своём бизнесе, приходи на диагностику. Мы найдём узкие места и определим, какое решение действительно нужно: новая система, Mini App, автоматизация или изменение клиентского пути.</p>
+      <button class="btn ghost" style="margin-top:9px" onclick="go('s4')">НАЙТИ РЕШЕНИЕ С ТОРИЕЙ →</button>
+    </div>
+  </section>
+
+  <!-- ==================== ЭКРАН 4: МИССИИ + СКРИНЫ + ПАРТНЁРКА ==================== -->
+  <section class="screen" id="s4">
+    <div class="tabs-bar">
+      <button type="button" class="t-tab on" data-tab="offer" onclick="switchTab('offer')">⚔️ Миссии</button>
+      <button type="button" class="t-tab" data-tab="proof" onclick="switchTab('proof')">👀 Скрины</button>
+      <button type="button" class="t-tab" data-tab="partner" onclick="switchTab('partner')">🤝 Продюсерам</button>
+    </div>
+
+    <div class="t-pane on" id="pane-offer">
+      <div class="mission-list">
+        <div class="m-card" data-tier="level2_2500" data-label="LEVEL 02 · THE DIAGNOSTIC (Мини-разбор 20 мин) · 2 500 ₽">
+          <div class="m-head">
+            <span class="m-lvl">LEVEL 02 · THE DIAGNOSTIC</span>
+            <span class="m-price">2 500 ₽</span>
+          </div>
+          <b>Мини-разбор «Найти демона» (20 минут)</b>
+          <p>Взгляд эксперта на 1–2 узких места твоего клиентского пути и идея будущего решения.</p>
+        </div>
+
+        <div class="m-card selected" data-tier="level3_15000" data-label="LEVEL 03 · THE BLUEPRINT (Архитектурная сессия + Карта) · 15 000 ₽">
+          <div class="m-head">
+            <span class="m-lvl" style="background:var(--gold);color:#002418">★ LEVEL 03 · THE BLUEPRINT</span>
+            <span class="m-price">15 000 ₽</span>
+          </div>
+          <b>Архитектурная сессия + полная Карта решения</b>
+          <p>60–90 минут: карта проекта, путь клиента, границы MVP и смета. <b>100% суммы (15 000 ₽) засчитывается в разработку при старте за 7 дней!</b></p>
+        </div>
+
+        <div class="m-card" data-tier="level4_30000" data-label="LEVEL 04 · THE FORGE (Mini App под ключ за 3 дня) · от 30 000 ₽">
+          <div class="m-head">
+            <span class="m-lvl">LEVEL 04 · THE FORGE</span>
+            <span class="m-price">от 30 000 ₽</span>
+          </div>
+          <b>Реализация спроектированной системы под ключ</b>
+          <p>Mini App, бот-дожим, карточка лида в Telegram и 0 ₽ абонентки навсегда.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-pane" id="pane-proof">
+      <div class="paper-card">
+        <span class="d-code">ДОКАЗАТЕЛЬСТВА В TELEGRAM</span>
+        <h3 style="margin-top:2px">Вы пьёте кофе — бот ведёт клиента</h3>
+        <p>Вот что прилетает вам в телефон вместо «а сколько стоит?», и как бот сам возвращает молчунов:</p>
+        <div class="proof-grid">
+          <div class="proof-shot">
+            <div style="font:700 8.5px var(--mono);color:var(--gold-light);margin-bottom:3px">👀 КАЖДЫЙ ШАГ ЛИДА</div>
+            <img src="/img/bot_steps.jpg" alt="Шаги" onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/img/bot_steps.PNG'}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/img/bot_steps.png'}else{this.style.display='none';this.nextElementSibling.style.display='block'}">
+            <div class="proof-mock" style="display:none">👀 <b>Зашёл клиент</b><br>📍 Прошёл Босс-файт<br>🎯 Выбрал тариф<br>⏸ Пауза 23 мин</div>
+          </div>
+          <div class="proof-shot">
+            <div style="font:700 8.5px var(--mono);color:#8CE0A8;margin-bottom:3px">🤖 АВТОДОЖИМ В 09:00</div>
+            <img src="/img/bot_remind.jpg" alt="Дожим" onerror="if(!this.dataset.t1){this.dataset.t1=1;this.src='/img/bot_remind.PNG'}else if(!this.dataset.t2){this.dataset.t2=1;this.src='/img/bot_remind.png'}else{this.style.display='none';this.nextElementSibling.style.display='block'}">
+            <div class="proof-mock" style="display:none"><b>Бот · 09:00</b><br>Вы вчера смотрели примеры, но отвлеклись.<br><span style="color:var(--gold-light)">Забрать окошко ↗</span></div>
+          </div>
+        </div>
+        <div style="background:var(--paper-soft);padding:8px 10px;border-radius:10px;margin-top:7px;font-size:11.5px;color:var(--ink)">
+          <b style="color:var(--gold)">👗 Lemoon 8/9 (Софья):</b> «Сейл −70% через Mini App Тории — девочки сами выбирают размер и шлют готовый заказ. Ноль потерь в директе!»
+        </div>
+      </div>
+    </div>
+
+    <div class="t-pane" id="pane-partner">
+      <div class="paper-card">
+        <span class="d-code">ПРОДЮСЕРАМ И ТРАФИК-СПЕЦАМ</span>
+        <h3 style="margin-top:3px">Повышаем ROMI трафика в 2–3 раза</h3>
+        <p>Заменяем выгоревшие PDF на интерактивный Mini App с пре-квалификацией для отдела продаж.</p>
+        <div style="display:grid;gap:6px;margin-top:8px">
+          <div style="background:var(--paper-soft);padding:8px 10px;border-radius:10px;font-size:11.5px">
+            <b style="color:var(--gold)">1. Фикс + % с кассы:</b> за 3 дня ставим Mini App на текущую базу и вытаскиваем первые 300–500к без нового закупа.
+          </div>
+          <div style="background:var(--paper-soft);padding:8px 10px;border-radius:10px;font-size:11.5px">
+            <b style="color:var(--gold)">2. Агентские 20–25% / White Label:</b> приводите клиента — я закрываю и собираю под ключ, комиссия в день оплаты.
+          </div>
+        </div>
+        <button type="button" class="btn ghost" style="margin-top:8px" onclick="selectPartnerMission()">Выбрать партнёрство →</button>
+      </div>
+    </div>
+
+    <button class="btn" id="toOrderBtn">Активировать выбранную миссию →</button>
+  </section>
+
+  <!-- ==================== ЭКРАН 5: ЗАЯВКА (С СОГЛАСИЯМИ) ==================== -->
+  <section class="screen" id="s5">
+    <div>
+      <div class="kicker">Финал · Переход в The Order</div>
+      <h2>Остался один шаг</h2>
+      <p class="sub">Черканите пару строк — и карточка сразу улетит ко мне:</p>
+    </div>
+
+    <div class="paper-card">
+      <div style="font-size:11px;padding:6px 9px;border-radius:8px;background:var(--paper-soft);color:var(--gold);font-weight:700;margin-bottom:4px" id="pickedTierBadge"></div>
+      <input class="inp" id="fName" placeholder="1. Ваше имя и ниша (эксперт, психолог, продюсер)">
+      <input class="inp" id="fPath" placeholder="2. Ссылка на блог/канал и что продаёте">
+      <input class="inp" id="fPain" placeholder="3. Какого демона нужно изгнать в первую очередь?">
+      <input class="inp" id="fContact" placeholder="4. Ваш @username в Telegram или другой контакт">
+
+      <div style="font-weight:700;font-size:11.5px;color:var(--ink);margin-top:8px">Удобное окно для созвона (по МСК):</div>
+      <div class="win-grid" id="timeChoices">
+        <button type="button" class="win-btn selected" data-time="Первая половина дня (10:00–14:00 МСК)">
+          <b>☀ До обеда</b>10:00 – 14:00 МСК
+        </button>
+        <button type="button" class="win-btn" data-time="Вторая половина дня (15:00–19:00 МСК)">
+          <b>🌆 После обеда</b>15:00 – 19:00 МСК
+        </button>
+      </div>
+      <div id="formMsg" style="font-size:11.5px;font-weight:700;color:var(--danger);margin-top:5px"></div>
+    </div>
+
+    <div>
+      <button class="btn" id="sendBtn">Отправить заявку ↗</button>
+      <p class="consent-inline">Отправляя заявку, вы соглашаетесь с <a data-doc href="/privacy.html">политикой конфиденциальности</a>, <a data-doc href="/consent.html">обработкой персональных данных</a> и получением сообщений в боте.</p>
+    </div>
+  </section>
+
+  <!-- ==================== ЭКРАН 6: ЗАЯВКА ПРИНЯТА ==================== -->
+  <section class="screen" id="s6">
+    <div style="text-align:center">
+      <svg class="seal" viewBox="0 0 100 100" fill="none" stroke="#00BE70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="ring" cx="50" cy="50" r="45"/>
+        <circle cx="50" cy="50" r="38" stroke-width="1" opacity=".5"/>
+        <path class="tick" d="M30 52l13 13 27-30"/>
+      </svg>
+      <div class="kicker">SIGNAL RECEIVED</div>
+      <h2>Заявка принята</h2>
+      <p class="sub" style="margin-top:4px">Сигнал принят. Я изучу вашу задачу и лично напишу вам в удобное окно.</p>
+    </div>
+    <div class="paper-card">
+      <div style="font:700 9.5px var(--mono);color:var(--gold)">ВАША МИССИЯ</div>
+      <p id="s6Info" style="margin-top:4px;color:var(--ink)"></p>
+    </div>
+    <div class="artifact-unlock">
+      <div style="font:700 10px var(--mono);color:var(--gold);letter-spacing:.1em">А ПОКА — ВАШ АРТЕФАКТ</div>
+      <div style="font:600 16px var(--serif);color:#fff;margin:3px 0">THE ARCHITECTURE LAB</div>
+      <p style="font-size:11.8px;color:var(--ash);margin-bottom:9px">Исследуйте, как превратить хаос в систему, пока я готовлюсь к разговору.</p>
+      <a href="https://toriyasudba-sudo.github.io/toriya-architecture-lab/" target="_blank" class="btn" id="s6LabBtn" onclick="track('lab_artifact_open',{demon:state.demon,from:'s6'})">ПЕРЕЙТИ В ARCHITECTURE LAB →</a>
+    </div>
+  </section>
+
+  <!-- ==================== АДМИНКА (4 ТАПА ПО ЛОГОТИПУ) ==================== -->
+  <section class="screen scrollable" id="admin">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Панель Экзорциста (CRM)</h2>
+      <button type="button" class="lvl-pill" onclick="go('s0')">✕ Закрыть</button>
+    </div>
+    <div id="adminAuthBox" class="paper-card">
+      <div style="font-weight:700;font-size:12px">ПАРОЛЬ ВЛАДЕЛЬЦА</div>
+      <input id="adminPassInput" type="text" class="inp" value="toriya2026">
+      <button id="adminLoginBtn" class="btn" style="margin-top:10px">Открыть базу →</button>
+      <div id="adminAuthErr" style="color:var(--danger);font-size:12px;margin-top:6px"></div>
+    </div>
+    <div id="adminContent" style="display:none">
+      <div class="admin-stat-grid" id="adminStats"></div>
+      <div class="tabs-bar" style="margin:10px 0">
+        <button type="button" class="t-tab on" data-adm="active">За 7 дней</button>
+        <button type="button" class="t-tab" data-adm="all">Вся база</button>
+        <button type="button" class="t-tab" data-adm="broadcast">Рассылка</button>
+      </div>
+      <div id="adm-active"><div id="adminVisitorsList"></div></div>
+      <div id="adm-all" style="display:none"><div id="adminAllUsersList"></div></div>
+      <div id="adm-broadcast" style="display:none">
+        <div class="paper-card">
+          <textarea id="broadcastText" class="inp" style="min-height:80px;margin-top:0">Привет! Твой демон всё ещё на свободе и жрёт заявки 😈 Загляни добить босса за 60 секунд и забрать бесплатный доступ в Архитектурную Лабораторию:</textarea>
+          <input id="broadcastBtnText" type="text" class="inp" value="⚔️ Добить демона и забрать артефакт">
+          <button id="broadcastSendBtn" class="btn" style="margin-top:10px">📢 Отправить всем в бот</button>
+          <div id="broadcastStatus" style="font-size:12px;margin-top:6px"></div>
+        </div>
+      </div>
+      <button id="adminRefreshBtn" class="btn ghost" style="margin-top:8px">🔄 Обновить список</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){var N=function(){};if(/tgWebApp/.test(location.hash+location.search)||window.TelegramWebviewProxy){document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')}else{window.Telegram={WebApp:{initData:'',initDataUnsafe:{},ready:N,expand:N,setHeaderColor:N,setBackgroundColor:N,onEvent:N,requestWriteAccess:N,BackButton:{show:N,hide:N,onClick:N},HapticFeedback:{impactOccurred:N,selectionChanged:N,notificationOccurred:N},openLink:function(u){window.open(u,'_blank')},openTelegramLink:function(u){window.open(u,'_blank')}}}}})();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const TELEGRAM_USERNAME = "toriya_nova";
+const OWNER_ID = "6894849502";
+const tg = window.Telegram && window.Telegram.WebApp || null;
+const web = !(tg && tg.initData);
+const isLocal = location.protocol === "file:" || ["localhost","127.0.0.1"].includes(location.hostname);
+const qs = new URLSearchParams(location.search);
+const src = qs.get("src") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || (web ? "web_direct" : "tg_direct");
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* SVG-иконки */
+const IC = {
+  sword:'<path d="M14.5 3.5L20 4l-.5 5.5-9 9-3-3zM7 17l-3 3M5.5 14.5l4 4"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 3 1 4 4 5M16 6h4c0 3-1 4-4 5M12 13v4M8 20h8M10 17h4"/>',
+  scroll:'<path d="M6 4h12v14a2 2 0 01-2 2H8a2 2 0 01-2-2zM9 8h6M9 12h6"/>',
+  gem:'<path d="M6 4h12l4 5-10 11L2 9zM2 9h20M9 4l3 5 3-5"/>',
+  temple:'<path d="M3 9l9-5 9 5zM5 9v9M9 9v9M15 9v9M19 9v9M3 20h18"/>'
+};
+const ico = (n, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none">${IC[n]}</svg>`;
+
+$('startBtn').innerHTML = ico('sword') + ' НАЧАТЬ ОХОТУ →';
+$('fightBossBtn').innerHTML = ico('sword') + ' ВЫЗВАТЬ БОССА НА БОЙ →';
+$('afterBossBtn').innerHTML = ico('trophy') + ' ЗАБРАТЬ КАРТУ ИЗГНАНИЯ →';
+$('s6LabBtn').innerHTML = ico('temple') + ' ПЕРЕЙТИ В ARCHITECTURE LAB →';
+document.querySelectorAll('.loot-ico').forEach((el, i) => {
+  el.innerHTML = ico(['scroll','gem','temple'][i], 24);
+  el.style.color = 'var(--gold)';
+});
+
+/* Анимация печатания на главном экране */
+let heroTw = null;
+function playHeroIntro() {
+  const target = $('heroTypeTarget');
+  const fades = [$('hqFade1'), $('hqFade2'), $('hqFade3'), $('hqFadeBtn')];
+  if (reduce) {
+    target.innerHTML = 'В твоём бизнесе завёлся демон.<br>Найдём его?';
+    fades.forEach(el => el && el.classList.add('in'));
+    return;
+  }
+  clearInterval(heroTw);
+  fades.forEach(el => el && el.classList.remove('in'));
+  const line1 = 'В твоём бизнесе завёлся демон.';
+  const line2 = 'Найдём его?';
+  const fullLen = line1.length + 1 + line2.length;
+  let i = 0;
+  target.innerHTML = '<span class="tw-cursor"></span>';
+  setTimeout(() => {
+    heroTw = setInterval(() => {
+      i++;
+      let html = '';
+      if (i <= line1.length) {
+        html = line1.slice(0, i);
+      } else {
+        html = line1 + '<br>' + line2.slice(0, i - line1.length - 1);
+      }
+      target.innerHTML = html + '<span class="tw-cursor"></span>';
+      if (i >= fullLen) {
+        clearInterval(heroTw);
+        setTimeout(() => $('hqFade1')?.classList.add('in'), 80);
+        setTimeout(() => $('hqFade2')?.classList.add('in'), 180);
+        setTimeout(() => $('hqFade3')?.classList.add('in'), 300);
+        setTimeout(() => $('hqFadeBtn')?.classList.add('in'), 420);
+      }
+    }, 34);
+  }, 220);
+}
+playHeroIntro();
+
+/* Канвас: изумрудный пепел и персиковые искры */
+const cv = $('fxBg'), cx = cv.getContext('2d');
+let W, H;
+const P = [], S = [];
+function rs() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+rs();
+addEventListener('resize', rs);
+const mk = () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.5, v:Math.random()*.35+.12, a:Math.random()*.45+.15, p:Math.random()*6});
+if (!reduce) for (let i = 0; i < 26; i++) P.push(mk());
+function tick() {
+  if (!document.hidden) {
+    cx.clearRect(0, 0, W, H);
+    P.forEach(p => {
+      p.y -= p.v; p.p += .01; p.x += Math.sin(p.p) * .25;
+      if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+      cx.fillStyle = `rgba(0,190,112,${p.a})`;
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill();
+    });
+    for (let i = S.length - 1; i >= 0; i--) {
+      const s = S[i]; s.x += s.vx; s.y += s.vy; s.vy += .12; s.l -= .016;
+      if (s.l <= 0) { S.splice(i, 1); continue; }
+      cx.fillStyle = `rgba(255,180,148,${s.l})`;
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.3); cx.fill();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+function burst(x, y, n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.3, v = Math.random() * 5 + 2;
+    S.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 3, r:Math.random()*2 + 1, l:1});
+  }
+}
+
+/* 5 ОБНОВЛЁННЫХ БОССОВ THE CHAOSVERSE */
+const DEMONS = {
+  messenger:{
+    code:"BOSS 01 · THE MESSENGER",
+    name:"THE MESSENGER",
+    role:"Демон бесконечной переписки",
+    img:"messenger.jpg.png",
+    emoji:"💬",
+    intro:"«О, моя любимая! Опять работаешь? Как мило. Я уже подготовил тебе 38 вопросов: “Сколько стоит?”, “А что входит?”, “А можно подробнее?”, “А чем отличается тариф?” Ты ведь так любишь общаться с клиентами, что совершенно не нуждаешься в свободном времени. Правда?»",
+    r1Q:"РАУНД 1 · Клиент задаёт типовой вопрос, на который ты уже отвечала десятки раз. Что будешь делать?",
+    actions:[
+      {
+        text:"Запишу персональное голосовое. Ведь каждому нужен индивидуальный подход!",
+        tag:"Ловушка", ok:false,
+        reaction:"💀 «Великолепно! Ещё одно голосовое на четыре минуты. А теперь повтори это 15 раз. Я обожаю, когда эксперт продаёт своё время по цене бесплатной справочной!»"
+      },
+      {
+        text:"Создам понятную систему ответов: информацию о продукте, тарифах, условиях и следующий шаг для клиента.",
+        tag:"Удар ✦", ok:true,
+        reaction:"⚔️ «Что?! Клиент может сам получить ответы и разобраться без твоего круглосуточного присутствия? Это нарушение моих демонических прав!»"
+      }
+    ],
+    chainBefore:["ВОПРОС"],
+    redLink:"🔴 РУЧНОЙ ОТВЕТ НА КАЖДЫЙ ТИПОВОЙ ВОПРОС",
+    redQuote:"«Проблема не в том, что клиенты задают вопросы. Проблема в том, что каждый раз ты начинаешь объяснять свой продукт с нуля».",
+    chainAfter:["УТОЧНЕНИЯ","ЕЩЁ 17 СООБЩЕНИЙ","ПОКУПКА ИЛИ СЛИВ"],
+    killMsg:"💥 <b>MESSAGE LOOP DESTROYED!</b> Ты обнаружила, что твоя экспертность не должна измеряться количеством отправленных голосовых. Клиенту нужна информация и понятный путь к покупке, а не возможность круглосуточно занимать твою личку.",
+    weakness:"Отсутствие системы коммуникации",
+    stole:"время, концентрацию и энергию",
+    artifact:"RESPONSE SYSTEM",
+    firstAction:"Выпиши 10 вопросов, которые клиенты задают чаще всего. Подготовь на них единые ответы и собери в одном доступном месте.",
+    nextStep:"Следующий шаг: создать клиентский маршрут, в котором ответы на основные вопросы, презентация продукта и заявка связаны между собой."
+  },
+  lost:{
+    code:"BOSS 02 · THE LOST",
+    name:"THE LOST",
+    role:"Демон потерянных заявок",
+    img:"lost.jpg.png",
+    emoji:"📂",
+    intro:"«Они приходят! Скачивают твой PDF! Пишут “очень интересно”! А потом исчезают. Я аккуратно складываю их в папку “Когда-нибудь купят”. Там уже 847 человек. Некоторые, кажется, успели забыть даже твоё имя. Спасибо за бесплатный контент!»",
+    r1Q:"РАУНД 1 · Человек получил твой лид-магнит. Что происходит дальше?",
+    actions:[
+      {
+        text:"Ну, я дала ему полезный материал. Если захочет — сам напишет.",
+        tag:"Ловушка", ok:false,
+        reaction:"💀 «Ах, какая прекрасная вера в самостоятельность клиента! Он уже открыл PDF, закрыл PDF и открыл сериал. А я тем временем забрал его внимание себе»."
+      },
+      {
+        text:"Заранее продумать следующий шаг: что человек должен узнать, куда перейти и какое действие совершить после получения материала.",
+        tag:"Удар ✦", ok:true,
+        reaction:"⚔️ «Нет! Ты хочешь показать ему дорогу дальше?! Но ведь он мог просто скачать файл и исчезнуть навсегда!»"
+      }
+    ],
+    chainBefore:["ПЕРВЫЙ КОНТАКТ","ЛИД-МАГНИТ"],
+    redLink:"🔴 ТУПИК ПОСЛЕ ПОЛУЧЕНИЯ ЛИД-МАГНИТА",
+    redQuote:"«Ты решила, что полезный материал сам продаст следующий продукт. Но польза без следующего шага часто остаётся просто полезным файлом».",
+    chainAfter:["ЗАБЫЛИ ДРУГ ДРУГА","ПОТЕРЯ КОНТАКТА"],
+    killMsg:"💥 <b>THE VOID HAS BEEN CLOSED!</b> Теперь ты видишь: лид-магнит — не конечная точка знакомства с клиентом. Он должен помочь человеку сделать маленький шаг и показать, куда двигаться дальше.",
+    weakness:"Нет продолжения маршрута",
+    stole:"внимание потенциальных покупателей",
+    artifact:"CLIENT JOURNEY MAP",
+    firstAction:"Добавь в конец своего лид-магнита один конкретный следующий шаг. Например: пройти диагностику, посмотреть кейс, получить шаблон или записаться на разбор.",
+    nextStep:"Следующий шаг: выстроить маршрут от первого касания до заявки, чтобы каждый материал был связан со следующим этапом взаимодействия."
+  },
+  loop:{
+    code:"BOSS 03 · THE LOOP",
+    name:"THE LOOP",
+    role:"Демон бесконечной рутины",
+    img:"loop.jpg.png",
+    emoji:"🔄",
+    intro:"«Доброе утро, мой дорогой человек! Сегодня у нас маленький список дел: проверить оплату, отправить ссылку, выдать доступ, напомнить о встрече, перенести данные в таблицу, ответить на сообщение и повторить всё завтра. Не переживай, я уже подготовил такой же список на следующие 365 дней!»",
+    r1Q:"РАУНД 1 · Ты регулярно выполняешь одни и те же операции вручную. Что будешь делать?",
+    actions:[
+      {
+        text:"Пока клиентов немного, справлюсь сама. Автоматизацией займусь, когда вырасту.",
+        tag:"Ловушка", ok:false,
+        reaction:"💀 «Потом! Моё любимое слово. Я построил империю на этом слове. Сначала 5 клиентов, потом 50, потом ты уже не помнишь, когда последний раз отдыхала»."
+      },
+      {
+        text:"Определю повторяющиеся процессы и автоматизирую те, которые не требуют моего личного решения.",
+        tag:"Удар ✦", ok:true,
+        reaction:"⚔️ «Она решила делегировать машинам мою любимую работу?! Кто теперь будет отправлять одну и ту же ссылку 42 раза?!»"
+      }
+    ],
+    chainBefore:["ОПЛАТА"],
+    redLink:"🔴 РУЧНАЯ ПРОВЕРКА И ПЕРЕСЫЛКА ССЫЛОК",
+    redQuote:"«Если ты регулярно выполняешь однотипную операцию, возможно, процесс можно передать системе. Но сначала нужно понять его правила и исключения».",
+    chainAfter:["ВЫДАЧА ДОСТУПА","НАПОМИНАНИЕ","ПОВТОРЕНИЕ"],
+    killMsg:"💥 <b>LOOP TERMINATED!</b> Ты не обязана лично контролировать каждое повторяющееся действие. Твоя задача — принимать решения, развивать продукт и работать с людьми там, где действительно нужна твоя экспертиза.",
+    weakness:"Повторяющиеся ручные операции",
+    stole:"время, фокус и ресурс на развитие",
+    artifact:"AUTOMATION CORE",
+    firstAction:"В течение одного рабочего дня записывай все повторяющиеся действия. Отметь те, которые выполняются по одинаковым правилам и не требуют индивидуального решения.",
+    nextStep:"Следующий шаг: спроектировать автоматизацию конкретного процесса — от события, которое её запускает, до результата для клиента."
+  },
+  hydra:{
+    code:"BOSS 04 · THE HYDRA",
+    name:"THE HYDRA",
+    role:"Гидра разрозненных сервисов",
+    img:"hydra.jpg.png",
+    emoji:"🐙",
+    intro:"«Добро пожаловать в мой мир! Здесь заявки живут в Telegram, оплаты — в одном сервисе, клиенты — в таблице, материалы — на диске, а пароль от главного инструмента знает только человек, который уволился два года назад. У меня семь голов. И каждая отвечает за свой кусочек хаоса!»",
+    r1Q:"РАУНД 1 · Для одного клиентского процесса ты используешь несколько несвязанных сервисов и переносишь данные вручную. Что будешь делать?",
+    actions:[
+      {
+        text:"Найду ещё один удобный сервис. Возможно, именно он наконец всё объединит.",
+        tag:"Ловушка", ok:false,
+        reaction:"💀 «ДА-А-А! Ещё одна подписка! Ещё один пароль! Ещё одно место, где можно потерять данные! Я отращиваю восьмую голову!»"
+      },
+      {
+        text:"Сначала нарисую весь процесс, определю, где должны храниться данные и какие сервисы действительно необходимо связать.",
+        tag:"Удар ✦", ok:true,
+        reaction:"⚔️ «Погоди! Ты собираешься сначала разобраться, а потом покупать?! Это нечестно!»"
+      }
+    ],
+    chainBefore:["ЗАЯВКА","CRM"],
+    redLink:"🔴 РУЧНОЙ ПЕРЕНОС ДАННЫХ МЕЖДУ СЕРВИСАМИ",
+    redQuote:"«Проблема не обязательно в количестве инструментов. Проблема в том, что они не образуют единого процесса и заставляют тебя быть связующим звеном».",
+    chainAfter:["ОПЛАТА","ДОСТУП","УЧЁТ"],
+    killMsg:"💥 <b>HYDRA DECOUPLED!</b> Ты поняла, что бизнесу не нужно бесконечно добавлять новые инструменты. Ему нужна понятная архитектура, где каждый сервис выполняет свою задачу и передаёт информацию дальше.",
+    weakness:"Отсутствие единой архитектуры",
+    stole:"контроль, время и деньги на подписки",
+    artifact:"SYSTEM ARCHITECTURE",
+    firstAction:"Выбери один процесс — например, от заявки до оплаты. Запиши все сервисы, которые участвуют в нём, и отметь, где данные приходится переносить вручную.",
+    nextStep:"Следующий шаг: спроектировать взаимосвязанную систему, в которой инструменты работают на общий клиентский путь, а не существуют каждый сам по себе."
+  },
+  mirror:{
+    code:"BOSS 05 · THE MIRROR",
+    name:"THE MIRROR",
+    role:"Демон непонятного предложения",
+    img:"mirror.jpg.png",
+    emoji:"🪞",
+    intro:"«У тебя 46 продуктов, 18 тарифов, 27 бонусов и описание на 3000 слов. Клиент зашёл, посмотрел, задумался и… решил, что проще купить курс по расшифровке твоего предложения! Ты ведь хотела дать ему выбор? Я дал! Бесконечный!»",
+    r1Q:"РАУНД 1 · Клиент не понимает, какой продукт ему подходит и с чего начать. Что сделаешь?",
+    actions:[
+      {
+        text:"Добавлю ещё подробностей, преимуществ, бонусов и объяснений. Наверное, ему просто недостаточно информации.",
+        tag:"Ловушка", ok:false,
+        reaction:"💀 «О да! Ещё 12 абзацев! Ещё 5 тарифов! Теперь клиенту точно понадобится выходной, чтобы всё прочитать!»"
+      },
+      {
+        text:"Упрощу презентацию: кому подходит продукт, какую задачу решает, что входит и какой следующий шаг нужно сделать.",
+        tag:"Удар ✦", ok:true,
+        reaction:"⚔️ «НЕТ! Она убирает лишнее! Как же я теперь буду прятать суть предложения за красивыми словами?!»"
+      }
+    ],
+    chainBefore:["КЛИЕНТ ЗАХОДИТ","СМОТРИТ"],
+    redLink:"🔴 НЕ ПОНИМАЕТ, ЧТО ДЕЛАТЬ ДАЛЬШЕ",
+    redQuote:"«Когда клиенту приходится самостоятельно разбираться в твоём предложении, сравнивать десятки вариантов и угадывать подходящий продукт, путь к покупке становится сложнее».",
+    chainAfter:["УХОДИТ"],
+    killMsg:"💥 <b>MIRROR SHATTERED!</b> Ты увидела: сильное предложение — не то, в котором больше всего информации. Это предложение, в котором человек быстро понимает свою задачу, ценность решения и следующий шаг.",
+    weakness:"Нет ясной структуры предложения",
+    stole:"внимание клиента и простоту выбора",
+    artifact:"CLEAR OFFER PROTOCOL",
+    firstAction:"Попробуй описать свой основной продукт в трёх предложениях: 1) Для кого он? 2) Какую конкретную задачу решает? 3) Что человеку нужно сделать, чтобы начать?",
+    nextStep:"Следующий шаг: перестроить презентацию продукта и клиентский маршрут так, чтобы человек понимал, что ему подходит и как перейти к покупке."
+  }
+};
+
+const state = {
+  demon:"messenger",
+  solved:false,
+  tier:"level3_15000",
+  tierLabel:"LEVEL 03 · THE BLUEPRINT (Архитектурная сессия + Карта) · 15 000 ₽",
+  time:"Первая половина дня (10:00–14:00 МСК)",
+  adminKey:sessionStorage.getItem("tn_adm_key") || "toriya2026",
+  sending:false
+};
+
+function webId(){
+  let id="";try{id=localStorage.getItem("tn_webid")||""}catch{}
+  if(!/^[a-f0-9-]{36}$/.test(id)){
+    id=crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)});
+    try{localStorage.setItem("tn_webid",id)}catch{}
+  }
+  return id;
+}
+
+async function apiPost(url,payload){
+  const initData = tg && tg.initData || "";
+  const r = await fetch(url,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData,"X-Web-Id":initData?"":webId()},
+    body:JSON.stringify({...payload,initData})
+  });
+  return r.json();
+}
+
+function track(event,meta={}){
+  if(isLocal)return;
+  apiPost("/api/event",{event,meta:{...meta,src,lang:"ru"}}).catch(()=>{});
+}
+function haptic(k,v){try{tg.HapticFeedback[k](v)}catch{}}
+function openTg(u){if(!web && tg.openTelegramLink && u.startsWith("https://t.me/"))tg.openTelegramLink(u);else location.href=u;}
+
+const screens = ["s0","s1","s2","s3","s4","s5","s6","admin"];
+const stepMeta = {
+  s1:{title:"ВЫБОР ДЕМОНА", badge:"SCAN · 5 БОССОВ", pct:25, prev:"s0"},
+  s2:{title:"БОСС-ФАЙТ · 2 ХОДА", badge:"BOSS FIGHT", pct:50, prev:"s1"},
+  s3:{title:"ПОБЕДА · КАРТА ИЗГНАНИЯ", badge:"VICTORY", pct:75, prev:"s2"},
+  s4:{title:"РЕШЕНИЯ С ТОРИЕЙ", badge:"THE ORDER", pct:90, prev:"s3"},
+  s5:{title:"ЗАЯВКА НА ДИАГНОСТИКУ", badge:"FINAL STEP", pct:100, prev:"s4"},
+  s6:{title:"ЗАЯВКА ПРИНЯТА", badge:"SIGNAL", pct:100, prev:"s0"}
+};
+let curScreen = "s0";
+
+function go(id){
+  if(!screens.includes(id))return;
+  screens.forEach(s=>$(s).classList.toggle("active",s===id));
+  curScreen = id;
+  const meta = stepMeta[id];
+  const bar = $("stepBar");
+  if(meta){
+    bar.classList.add("visible");
+    $("stepTitle").textContent = meta.title;
+    $("stepFill").style.width = meta.pct + "%";
+    $("topLvlBadge").textContent = meta.badge;
+  }else{
+    bar.classList.remove("visible");
+    $("topLvlBadge").innerHTML = '<span class="lvl-dot"></span>SYSTEM ONLINE';
+  }
+  try{id==="s0"?tg.BackButton.hide():tg.BackButton.show()}catch{}
+  if(id==="s2")renderBossFight();
+  if(id==="s3"){
+    renderVictory();
+    document.querySelectorAll('.loot-card').forEach((c,i)=>{c.classList.remove('drop');void c.offsetWidth;c.style.animationDelay=(.25+i*.12)+'s';c.classList.add('drop')});
+    if(!reduce){burst(innerWidth*.3,innerHeight*.35,35);setTimeout(()=>burst(innerWidth*.7,innerHeight*.35,35),180)}
+  }
+  if(id==="s5")$("pickedTierBadge").textContent = `Выбрано: ${state.tierLabel}`;
+  if(id==="admin")loadAdminDashboard();
+  else track("screen_view",{screen:id});
+}
+
+$("prevStepBtn").addEventListener("click",()=>go(stepMeta[curScreen]?.prev || "s0"));
+
+$("startBtn").addEventListener("click",()=>{
+  track("consent",{processing:true,privacy:true,messages:true,v:"2026-11-30-v39.1"});
+  if(!web){try{if(!tg.initDataUnsafe?.user?.allows_write_to_pm)tg.requestWriteAccess(()=>{})}catch{}}
+  haptic("impactOccurred","light");
+  go("s1");
+});
+
+document.querySelectorAll("#demonGrid .d-row").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#demonGrid .d-row").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state.demon = btn.dataset.demon;
+    state.solved = false;
+    track("situation_pick",{situation:DEMONS[state.demon].name});
+    haptic("selectionChanged");
+  });
+});
+
+/* Эффекты урона и вспышки */
+function floater(t,c){const d=document.createElement('div');d.className='dmg '+(c||'');d.textContent=t;$('fx').appendChild(d);setTimeout(()=>d.remove(),1000)}
+function flash(c){const f=document.createElement('div');f.className='flash '+c;document.body.appendChild(f);setTimeout(()=>f.remove(),480)}
+let tw = null;
+
+/* АРЕНА БОСС-ФАЙТА */
+function renderBossFight(){
+  const d = DEMONS[state.demon];
+  state.solved = false;
+  $("stamp").classList.remove("on");
+
+  const arena = $("bossArena");
+  const portrait = $("bossPortrait");
+  portrait.className = "boss-portrait";
+  portrait.innerHTML = `<img src="/img/${d.img}" alt="${d.name}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/${d.img}'}else{this.parentNode.textContent='${d.emoji}'}">`;
+  if(!reduce){
+    const v=document.createElement('video');
+    v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
+    v.preload='auto';v.poster='/img/'+d.img;v.src='/video/'+state.demon+'.mp4';
+    v.onerror=()=>v.remove();
+    portrait.prepend(v);v.play&&v.play().catch(()=>{});
+  }
+
+  $("bossCode").textContent = d.code;
+  $("bossRoleText").textContent = d.role;
+  $("round1Q").textContent = d.r1Q;
+
+  const speechEl = $("bossSpeechText");
+  clearInterval(tw);
+  if(reduce){ speechEl.textContent = d.intro; }
+  else {
+    speechEl.textContent = "";
+    let i = 0;
+    tw = setInterval(()=>{
+      i++; speechEl.textContent = d.intro.slice(0,i);
+      if(i%7===0)haptic('selectionChanged');
+      if(i>=d.intro.length)clearInterval(tw);
+    },16);
+  }
+
+  const hpFill = $("bossHpFill"), hpText = $("bossHpText");
+  const r1 = $("round1Box"), r2 = $("round2Box");
+  const aha = $("ahaBox"), nextBtn = $("afterBossBtn");
+
+  hpFill.style.width = "100%";
+  hpFill.classList.remove("dead");
+  hpText.textContent = "HP: 100%";
+  r1.style.display = "flex";
+  r2.style.display = "none";
+  nextBtn.disabled = true;
+
+  aha.className = "aha-box";
+  aha.innerHTML = `👆 <b>Ход 1:</b> выбери действие — посмотрим, кто кого.`;
+
+  const box = $("simOptions");
+  box.innerHTML = "";
+  d.actions.forEach(act=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "act-btn";
+    b.innerHTML = `<span>${act.text}</span><span class="tag-pill">${act.tag}</span>`;
+    b.onclick = ()=>{
+      arena.classList.remove("laugh","hit");
+      void arena.offsetWidth;
+      if(act.ok){
+        arena.classList.add("hit");
+        portrait.classList.add("damaged");
+        b.classList.add("exorcism");
+        b.querySelector(".tag-pill").textContent = "−50% HP";
+        hpFill.style.width = "50%";
+        hpText.textContent = "HP: 50%";
+        floater("−50% HP · КРИТ!");
+        flash("gold");
+        aha.className = "aha-box bingo";
+        aha.innerHTML = act.reaction;
+        setTimeout(()=>{
+          r1.style.display = "none";
+          buildRound2(d);
+          r2.style.display = "flex";
+        },650);
+        track("boss_r1_win",{demon:state.demon});
+        haptic("notificationOccurred","success");
+      }else{
+        arena.classList.add("laugh");
+        b.classList.add("trap");
+        b.querySelector(".tag-pill").textContent = "ПРОМАХ";
+        flash("red");
+        aha.className = "aha-box boom";
+        aha.innerHTML = act.reaction;
+        track("boss_trap",{demon:state.demon});
+        haptic("notificationOccurred","warning");
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+function buildRound2(d){
+  const flow = $("chainFlow");
+  flow.innerHTML = "";
+  d.chainBefore.forEach(n=>{
+    flow.insertAdjacentHTML("beforeend",`<span class="c-node">${n}</span><span class="c-arrow">→</span>`);
+  });
+  const redBtn = document.createElement("button");
+  redBtn.type = "button";
+  redBtn.className = "c-node red-target";
+  redBtn.innerHTML = `${d.redLink}<br><span style="font:italic 400 11px var(--sans);opacity:.92">${d.redQuote}</span>`;
+  redBtn.onclick = ()=>{
+    if(state.solved)return;
+    state.solved = true;
+    const arena = $("bossArena");
+    arena.classList.remove("hit");void arena.offsetWidth;arena.classList.add("hit");
+    $("bossPortrait").classList.add("dead");
+    $("bossHpFill").style.width = "0%";
+    $("bossHpFill").classList.add("dead");
+    $("bossHpText").textContent = "HP: 0% · ИЗГНАН";
+    floater("ИЗГНАН","crit");
+    $("stamp").classList.add("on");
+    flash("gold");
+    const r = arena.getBoundingClientRect();
+    burst(r.left+r.width/2, r.top+r.height/2, 50);
+    redBtn.className = "c-node destroyed";
+    redBtn.innerHTML = `✓ ЗВЕНО УНИЧТОЖЕНО · СИСТЕМА СОБРАНА`;
+    const aha = $("ahaBox");
+    aha.className = "aha-box bingo";
+    aha.innerHTML = d.killMsg;
+    $("afterBossBtn").disabled = false;
+    track("boss_defeated",{demon:state.demon});
+    haptic("notificationOccurred","success");
+  };
+  flow.appendChild(redBtn);
+  d.chainAfter.forEach(n=>{
+    flow.insertAdjacentHTML("beforeend",`<span class="c-arrow">→</span><span class="c-node">${n}</span>`);
+  });
+}
+
+function renderVictory(){
+  const d = DEMONS[state.demon];
+  $("lootWeak").textContent = d.weakness;
+  $("lootArt").textContent = d.artifact;
+  $("vicCardHead").textContent = `КАРТА ИЗГНАНИЯ · ${d.name} — EXORCISED`;
+  $("vicSummary").innerHTML = `Уязвимость: <b>${d.weakness}</b>. Что демон забирал: <b>${d.stole}</b>.`;
+  $("vicFirstAction").textContent = d.firstAction;
+  $("vicNextStep").textContent = d.nextStep;
+}
+
+function switchTab(tab){
+  document.querySelectorAll("#s4 .t-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  ["offer","proof","partner"].forEach(p=>$("pane-"+p).classList.toggle("on",p===tab));
+  track("mission_tab",{tab});
+  haptic("selectionChanged");
+}
+
+document.querySelectorAll(".m-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".m-card").forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+    state.tier = card.dataset.tier;
+    state.tierLabel = card.dataset.label;
+    haptic("selectionChanged");
+  });
+});
+
+function selectPartnerMission(){
+  state.tier = "partner_launch";
+  state.tierLabel = "ПАРТНЁРСКИЙ ЗАПУСК / КОЛЛАБОРАЦИЯ (Фикс + % или Агентские 20–25%)";
+  track("tier_pick",{step:state.tier,label:state.tierLabel});
+  go("s5");
+}
+
+$("toOrderBtn").addEventListener("click",()=>{
+  track("tier_pick",{step:state.tier,label:state.tierLabel,situation:DEMONS[state.demon].name});
+  haptic("impactOccurred","light");
+  go("s5");
+});
+
+document.querySelectorAll("#timeChoices .win-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#timeChoices .win-btn").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state.time = btn.dataset.time;
+    track("slot_pick",{date:"window",time:state.time});
+    haptic("selectionChanged");
+  });
+});
+
+try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&u.username)$("fContact").value="@"+u.username;}catch{}
+
+$("sendBtn").addEventListener("click",async()=>{
+  if(state.sending)return;
+  const name=$("fName").value.trim(), path=$("fPath").value.trim(), pain=$("fPain").value.trim(), contact=$("fContact").value.trim();
+  const msgEl=$("formMsg");
+  if(!name||!path){msgEl.style.color="var(--danger)";msgEl.textContent="Заполните первые два поля.";return}
+  const hasTg=!!(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id);
+  if(!contact&&!hasTg){msgEl.style.color="var(--danger)";msgEl.textContent="Оставьте @username или другой контакт, чтобы я могла написать.";return}
+
+  msgEl.textContent="";
+  state.sending=true;
+  const btn=$("sendBtn");
+  btn.disabled=true;
+  btn.textContent="Отправляю…";
+
+  const d=DEMONS[state.demon];
+  const message=[
+    "Привет, Тория! Я изгнала демона в THE CHAOSVERSE — пора навести порядок в реальности!","",
+    "• Миссия: "+state.tierLabel,
+    "• Поверженный босс: "+d.name+" ("+d.weakness+")",
+    "• Кто я: "+name,
+    "• Блог и продукт: "+path,
+    "• Главная задача: "+(pain||"Обсудим на встрече"),
+    "• Контакт: "+(contact||"(из Telegram-профиля)"),
+    "• Удобное окно: "+state.time
+  ].join("\n");
+
+  track("consultation_click",{step:state.tier,slot:state.time,situation:d.name});
+  let ok=true;
+  try{
+    if(!isLocal){
+      const r=await apiPost("/api/consultation",{
+        product:`${name} (${path})`, request:message,
+        formats:[state.tierLabel,d.name,`Окно: ${state.time}`,`Контакт: ${contact}`],
+        slotDate:"", slotTime:state.time, contact, intent:"miniapp_v39_chaosverse", src
+      });
+      if(r&&r.ok===false)ok=false;
+    }
+  }catch(e){ok=false}
+
+  state.sending=false; btn.disabled=false; btn.textContent="Отправить заявку ↗";
+  if(!ok){
+    try{navigator.clipboard.writeText(message)}catch{}
+    msgEl.style.color="var(--danger)";msgEl.textContent="Не удалось отправить напрямую — открываю Telegram.";
+    setTimeout(()=>openTg("https://t.me/"+TELEGRAM_USERNAME+"?text="+encodeURIComponent(message)),600);
+    return;
+  }
+  track("consultation_sent",{step:state.tier,slot:state.time});
+  haptic("notificationOccurred","success");
+  $("s6Info").textContent=state.tierLabel+" · "+state.time;
+  go("s6");
+  if(!reduce)setTimeout(()=>burst(innerWidth/2,innerHeight*.28,45),500);
+});
+
+document.addEventListener("click",e=>{
+  const docLink = e.target.closest("a[data-doc]");
+  if(docLink){
+    e.preventDefault();
+    const u = location.origin + docLink.getAttribute("href");
+    try{web ? window.open(u,"_blank") : tg.openLink(u)}catch{window.open(u,"_blank")}
+    return;
+  }
+  const at = e.target.closest("[data-adm]");
+  if(at){
+    const tab = at.dataset.adm;
+    document.querySelectorAll("[data-adm]").forEach(b=>b.classList.toggle("on",b.dataset.adm===tab));
+    ["active","all","broadcast"].forEach(p=>$("adm-"+p).style.display=p===tab?"block":"none");
+    return;
+  }
+  const dm = e.target.closest(".bot-dm-btn[data-uid]");
+  if(dm){
+    const targetId=dm.dataset.uid,targetName=dm.dataset.name||"клиенту";
+    const msg=prompt(`Сообщение для ${targetName}:`,`${targetName}, привет! Твой демон всё ещё на свободе 😈 Загляни добить его за 60 секунд и забрать доступ в Архитектурную Лабораторию:`);
+    if(!msg||!msg.trim())return;
+    apiPost("/api/admin",{password:state.adminKey,action:"send_one",userId:targetId,text:msg.trim()}).then(r=>alert(r&&r.ok?"✅ Доставлено!":"❌ Ошибка"));
+  }
+});
+
+/* Админка */
+const currentTgUserId = String(tg?.initDataUnsafe?.user?.id || "");
+if(currentTgUserId === OWNER_ID)$("adminEntryBtn").classList.add("show");
+let logoTaps=0,logoTimer=null;
+$("brandLogo").addEventListener("click",()=>{
+  logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>{logoTaps=0},1200);
+  if(logoTaps>=4){logoTaps=0;$("adminEntryBtn").classList.add("show");go("admin");}
+});
+$("adminEntryBtn").addEventListener("click",()=>go("admin"));
+
+function renderVisitorCard(v){
+  const isTg=!String(v.id).startsWith("web:");
+  return `
+    <div class="visitor-card">
+      <div style="display:flex;justify-content:space-between">
+        <b>${v.name} ${v.username?`(@${v.username})`:""}</b>
+        <span style="color:var(--gold);font-weight:700">${v.consulted?"✅ Заявка":"⏸ "+v.idleText}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text)">📍 Шаг: <b>${v.stage}</b> · Был: ${v.lastSeen}</div>
+      <div style="margin:4px 0;padding:5px 7px;background:var(--paper-soft);border-radius:6px">${v.reason}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+        <span style="font-size:11px;color:var(--text)">Дожимов: ${v.reminders}/3</span>
+        <div style="display:flex;gap:10px">
+          ${isTg?`<button type="button" class="bot-dm-btn" style="color:var(--ok);font-weight:700" data-uid="${v.id}" data-name="${v.name}">🤖 Бот</button>`:""}
+          ${v.contactUrl?`<a href="${v.contactUrl}" target="_blank" style="color:var(--gold);font-weight:700">✉️ Личка →</a>`:""}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function loadAdminDashboard(){
+  const err=$("adminAuthErr");err.textContent="";
+  try{
+    const res=await apiPost("/api/admin",{password:state.adminKey,action:"dashboard"});
+    if(!res||!res.ok){
+      $("adminAuthBox").style.display="block";
+      $("adminContent").style.display="none";
+      err.textContent="Ответ сервера: "+(res?.error||"проверьте пароль");return;
+    }
+    sessionStorage.setItem("tn_adm_key",state.adminKey);
+    $("adminAuthBox").style.display="none";
+    $("adminContent").style.display="block";
+    $("adminStats").innerHTML=`
+      <div class="admin-stat"><b>${res.stats.allTimeUsers}</b><span>Всего</span></div>
+      <div class="admin-stat"><b>${res.stats.totalUsers}</b><span>7 дней</span></div>
+      <div class="admin-stat"><b>${res.stats.onlyFirstScreen}</b><span>Экран 1</span></div>
+      <div class="admin-stat"><b>${res.stats.leads}</b><span>Заявки</span></div>
+    `;
+    $("adminVisitorsList").innerHTML=(res.visitors&&res.visitors.length)?res.visitors.map(renderVisitorCard).join(""):'<div class="paper-card"><p>Нет визитов.</p></div>';
+    $("adminAllUsersList").innerHTML=(res.allUsers&&res.allUsers.length)?res.allUsers.map(renderVisitorCard).join(""):'<div class="paper-card"><p>База пуста.</p></div>';
+  }catch(e){err.textContent="Ошибка соединения."}
+}
+
+$("adminLoginBtn").addEventListener("click",()=>{state.adminKey=$("adminPassInput").value.trim();loadAdminDashboard();});
+$("adminRefreshBtn").addEventListener("click",()=>loadAdminDashboard());
+$("broadcastSendBtn").addEventListener("click",async()=>{
+  const text=($("broadcastText").value||"").trim();
+  const btnText=($("broadcastBtnText").value||"⚔️ Добить демона").trim();
+  const status=$("broadcastStatus");
+  if(!text||!confirm("Отправить рассылку всем в бот?"))return;
+  const b=$("broadcastSendBtn");b.disabled=true;status.textContent="⏳ Отправка…";
+  try{
+    const res=await apiPost("/api/admin",{password:state.adminKey,action:"broadcast",text,btnText});
+    status.textContent=res&&res.ok?`✅ Доставлено: ${res.sentCount} из ${res.totalTargets}`:"Ошибка отправки";
+  }catch(e){status.textContent="Ошибка сети";}finally{b.disabled=false;}
+});
+
+if(!web){
+  try{
+    tg.ready();tg.expand();
+    tg.setHeaderColor("#001F15");tg.setBackgroundColor("#001F15");
+    tg.BackButton.onClick(()=>go(stepMeta[curScreen]?.prev || "s0"));
+  }catch{}
+}
+track("app_open",{tz:new Date().getTimezoneOffset(),web,src,lang:"ru",v:"v39.1_scanner_hero"});
+</script>
+</body>
+</html>
